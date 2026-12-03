@@ -1,4 +1,4 @@
-"""Atlas API 小工具（只用标准库）。key 从 wm/.wlt_key 读取，不打印。
+"""Atlas API 小工具（只用标准库）。key 从同目录的 .wlt_key 读取，不打印。
 用法：
   atlas_api.py upload <file>                      -> 打印 assetId
   atlas_api.py run <task> <request.json> <out.json>  提交任务、轮询到完成、保存 operation

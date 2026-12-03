@@ -10,7 +10,7 @@ gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
 # ---- 1. 文字遮罩：文字是浅色细笔画，背景是虚化的大色块 -> 白色顶帽变换就能挑出来
 tophat = cv2.morphologyEx(gray, cv2.MORPH_TOPHAT, cv2.getStructuringElement(cv2.MORPH_RECT, (41, 41)))
 # 双阈值：高阈值找“肯定是字”的笔画，再在附近 4px 内用低阈值把笔画边缘补全
-region = np.zeros_like(gray); region[80:720, 170:840] = 1   # 版式区，由排版分析给出范围
+region = np.zeros_like(gray); region[80:720, 170:840] = 1   # 文字所在区域，按这张参考图手工给定
 seed = ((tophat > 22) & (region > 0)).astype(np.uint8) * 255
 near = cv2.dilate(seed, np.ones((9, 9), np.uint8))
 keep = (((tophat > 10) & (near > 0)) | (seed > 0)).astype(np.uint8) * 255
