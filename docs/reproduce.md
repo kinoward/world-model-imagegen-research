@@ -56,6 +56,8 @@ cd archive/l1-layers && python3 -m http.server     # 或 archive/l3-code-scene
 .
 ├── README.md                英文说明（默认）
 ├── README.zh-CN.md          中文说明
+├── AGENTS.md                给 AI agent 的维护说明（内容边界、双语约定、搜索引擎设置）
+├── CLAUDE.md                只引用 AGENTS.md，让 Claude Code 也读到同一份说明
 ├── index.html               GitHub Pages 入口页（中英文切换）
 ├── llms.txt                 给 AI 和搜索工具读的项目摘要与文档索引（llmstxt.org 格式）
 ├── sitemap.xml              Pages 页面清单
