@@ -6,12 +6,12 @@
 
 **One reference image → a 3D scene you can orbit 360° → a sharp product shot from any camera angle**
 
-A finished feasibility study. What remains are measured results and lessons learned.
+A technical feasibility study, not a product. The research is complete and is not expected to be updated.
 
 **[▶ Open the live 3D demo](https://kinoward.github.io/world-model-imagegen-research/app/demo.en.html)** · [All online previews](https://kinoward.github.io/world-model-imagegen-research/?lang=en)
 
-![status](https://img.shields.io/badge/status-archived_·_no_longer_maintained-6b7280)
 ![type](https://img.shields.io/badge/type-research_·_not_a_product-8b5cf6)
+![status](https://img.shields.io/badge/status-complete_·_rarely_updated-6b7280)
 ![three.js](https://img.shields.io/badge/three.js-Gaussian_Splats-000000?logo=three.js)
 ![World Labs](https://img.shields.io/badge/World_Labs-Atlas-2563eb)
 ![Codex](https://img.shields.io/badge/Codex-image__gen-10a37f)
@@ -29,16 +29,13 @@ A finished feasibility study. What remains are measured results and lessons lear
 
 ## What this is
 
-This repository is a **feasibility study**, not a product. It looks at one question that comes up when using AI to make e-commerce product shots:
+This study tries to answer one question that comes up when using AI to make e-commerce product shots:
 
 > Starting from a single reference image, can we get a 3D scene that can be orbited, lets you move the product, and produces images sharp enough to use? And what does it cost?
 
-The approach: use a world model to turn the reference image into an editable 3D scene, set the camera angle and product placement precisely in that scene, and let an image model produce the sharp final image.
+The approach: use a world model to turn the reference image into an editable 3D scene, set the camera angle and product placement in that scene, and let an image model produce the sharp final image.
 
-The research is finished. The repository is kept as an archive and will not be updated. It contains two things worth keeping:
-
-- **A demo you can open.** A perfume ad image rebuilt into a 3D scene that can be orbited 360°, with a draggable product, shown next to the final images an image model produced. [Open it online](https://kinoward.github.io/world-model-imagegen-research/app/demo.en.html).
-- **A set of lesson documents.** Each technical route has its own document in [`docs/lessons/`](docs/lessons/), covering the method, measured data, pitfalls and limits. The documents are written in Chinese.
+This repository only answers whether it can be done technically. It is not a product project and contains no product code. The research is complete. What it leaves behind is a 3D demo you can open online, 9 lesson documents (in Chinese), and the scripts and process data used along the way. It is not expected to be updated.
 
 ## Results at a glance
 
@@ -128,20 +125,7 @@ Each document stands on its own. It opens with a one-sentence conclusion; the bo
 | 08 | [Chat control](docs/lessons/08-chat-agent-control.md) | Camera and placement can be controlled precisely; lighting and individual props can't yet |
 | 09 | [Research practices](docs/lessons/09-research-practices.md) | Base conclusions on measured screenshots and real bills; remove sensitive data before archiving process data |
 
-**Suggested reading paths**
-
-- **To understand the whole pipeline:** 01 → 04 → 05 → 06
-- **To see why the cheaper routes weren't used:** 02 → 03 → 04
-- **To judge whether this could become a product:** 07 → 08 → 01
-
-## The lessons most worth keeping
-
-1. **Don't make 3D chase photorealism.** The value of 3D is a controllable, reproducible camera and layout. Leave sharpness and texture to the image model; a low-cost draft scene is enough.
-2. **What the original image doesn't show can only be imagined, not recovered.** That is the ceiling for layering and code-built scenes. World models get past it, but what they fill in isn't necessarily true.
-3. **The AI understands, code measures.** Large models are good at understanding spatial relations; exact sizes and positions are more reliable when measured by code.
-4. **Check the world model's inputs yourself.** When the product itself is tilted, the model mistakes it for a tilted camera, and rewriting the prompt doesn't fix this kind of error.
-5. **Don't hand to AI what code can do.** Removing text, regular shapes and hard rule checks are fine in code; only large-area inpainting and aesthetic judgment need AI.
-6. **Trust measurements over estimates.** Both the rotation estimates from the planning stage and the credit exchange rate were overturned by measurement.
+To follow the whole pipeline, read 01 → 04 → 05 → 06.
 
 ## Open problems
 
@@ -163,7 +147,7 @@ Each document stands on its own. It opens with a one-sentence conclusion; the bo
 | `archive/` | Demo pages from the early routes |
 | `inputs/` | Reference image |
 
-All demo pages are online in English and Chinese at **[GitHub Pages](https://kinoward.github.io/world-model-imagegen-research/?lang=en)**; the 3D demo loads about 10 MB the first time. To run them locally, run `start.sh` from the project root. See [Run and reproduce](docs/reproduce.md) (in Chinese) for details.
+All pages are online in English and Chinese at **[GitHub Pages](https://kinoward.github.io/world-model-imagegen-research/?lang=en)**. To run them locally, use `./start.sh`; see [Run and reproduce](docs/reproduce.md) (in Chinese) for details.
 
 ## Contributors
 

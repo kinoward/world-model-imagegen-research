@@ -6,12 +6,12 @@
 
 **一张参考图 → 可 360° 转动的 3D 场景 → 任意机位的清晰商品图**
 
-一个已经结束的技术可行性调研，留下的是实测结论和踩坑经验。
+技术可行性调研，不是产品项目。调研已完成，一般不再更新。
 
 **[▶ 在线打开 3D 验证页](https://kinoward.github.io/world-model-imagegen-research/app/demo.html)** · [全部在线预览](https://kinoward.github.io/world-model-imagegen-research/?lang=zh)
 
-![status](https://img.shields.io/badge/状态-已归档_·_不再更新-6b7280)
 ![type](https://img.shields.io/badge/性质-技术调研_·_非产品-8b5cf6)
+![status](https://img.shields.io/badge/状态-已完成_·_一般不再更新-6b7280)
 ![three.js](https://img.shields.io/badge/three.js-Gaussian_Splats-000000?logo=three.js)
 ![World Labs](https://img.shields.io/badge/World_Labs-Atlas-2563eb)
 ![Codex](https://img.shields.io/badge/Codex-image__gen-10a37f)
@@ -29,16 +29,13 @@
 
 ## 这是什么
 
-这个仓库是一个**技术可行性调研**，不是产品。它针对用 AI 做电商商品图时的一个问题：
+这个调研想回答用 AI 做电商商品图时的一个问题：
 
 > 从一张参考图出发，能不能得到一个“转得动、挪得动、出图够清楚”的 3D 场景？要花多少钱？
 
-思路是：用世界模型把参考图变成可编辑的 3D 场景，在场景里精确地定机位、摆产品，再交给图片模型出清晰的成品图。
+思路是：用世界模型把参考图变成可编辑的 3D 场景，在场景里定好机位、摆好产品，再交给图片模型出清晰的成品图。
 
-调研已经结束，仓库作为归档保存，不再更新。它的价值在两部分：
-
-- **一个可以打开的验证 demo**：一张香水广告图被重建成可 360° 转动的 3D 场景，产品可以拖动，旁边是图片模型修出的成品图，可以[在线打开](https://kinoward.github.io/world-model-imagegen-research/app/demo.html)；
-- **一组技术经验文档**：每条技术路线的做法、实测数据、踩过的坑和适用边界，都单独记录在 [`docs/lessons/`](docs/lessons/) 里。
+这个仓库只回答“技术上做不做得到”，不是产品项目，也没有产品代码。调研已经完成，留下了可在线打开的 3D 验证页、9 篇技术经验文档，以及调研用的脚本和过程数据。后续一般不再更新。
 
 ## 结论速览
 
@@ -128,20 +125,7 @@
 | 08 | [对话控制](docs/lessons/08-chat-agent-control.md) | 机位和摆放可以精确控制，光影和单个道具还不行 |
 | 09 | [调研方法](docs/lessons/09-research-practices.md) | 结论靠实测截图和真实账单；过程数据存档前先清理敏感信息 |
 
-**几条推荐的阅读路线**
-
-- **想了解整条技术链路**：01 → 04 → 05 → 06
-- **想知道为什么不用更便宜的方案**：02 → 03 → 04
-- **想评估能不能做成产品**：07 → 08 → 01
-
-## 最值得带走的几条经验
-
-1. **不要让 3D 去追求“拍得像”**。3D 的价值是机位、摆放可控、可复现；清晰度和质感交给图片模型，低成本的草稿场景就够用。
-2. **原图看不见的部分，只能“想象”，不能“还原”**。分层、代码建模的上限都卡在这里，世界模型能突破，但补出来的内容不一定真实。
-3. **AI 看懂，程序量准**。大模型理解空间关系很好，具体尺寸和位置交给程序测量更可靠。
-4. **世界模型的输入要自己把关**。产品本身是斜的时候，模型会把它误判成相机歪了；改写提示词修不了这类错误。
-5. **能用程序做的不交给 AI**。去文字、规则形体、硬规则检查用程序就够；大面积补洞和审美判断才需要 AI。
-6. **结论以实测为准**。方案阶段的转角估计、计费汇率都被实测推翻过。
+想看整条技术链路，按 01 → 04 → 05 → 06 读即可。
 
 ## 没有解决的问题
 
@@ -163,7 +147,7 @@
 | `archive/` | 早期路线的验证页面 |
 | `inputs/` | 参考图 |
 
-所有 demo 页面都已发布在 **[GitHub Pages](https://kinoward.github.io/world-model-imagegen-research/?lang=zh)**，每个页面都有中英文两版，右上角可以切换；3D 验证页首次加载约 10 MB。想在本机运行，在项目根目录运行 `start.sh` 即可；具体说明见 [运行与复现](docs/reproduce.md)。
+所有页面都发布在 **[GitHub Pages](https://kinoward.github.io/world-model-imagegen-research/?lang=zh)**，有中英文两版。在本机运行用 `./start.sh`，详见 [运行与复现](docs/reproduce.md)。
 
 ## 贡献者
 

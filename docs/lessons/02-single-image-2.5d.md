@@ -55,4 +55,4 @@
 - 上一步的方案判断：[01 方案设计](01-solution-design.md)
 - 下一条路线：[03 看图写代码建场景](03-vlm-scene-coding.md)
 - 截图验证的方法和局限：[09 调研方法](09-research-practices.md)
-- 归档页面：`archive/l1-layers/`；预处理脚本：`pipeline/prep/`；复现步骤：[reproduce.md](../reproduce.md)
+- 早期页面：`archive/l1-layers/`；预处理脚本：`pipeline/prep/`；复现步骤：[reproduce.md](../reproduce.md)

@@ -51,4 +51,4 @@
 
 - 上一条路线：[02 单图 2.5D](02-single-image-2.5d.md)
 - 下一条路线，也复用了本文的场景描述：[04 世界模型](04-world-labs-atlas.md)
-- 归档页面：`archive/l3-code-scene/`；场景描述：`pipeline/prep/scene_spec.json`
+- 早期页面：`archive/l3-code-scene/`；场景描述：`pipeline/prep/scene_spec.json`
