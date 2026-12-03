@@ -72,7 +72,7 @@ cd archive/l1-layers && python3 -m http.server     # 或 archive/l3-code-scene
 │   ├── prep/                去文字图、瓶子遮罩、深度图、调试拼图
 │   ├── atlas/
 │   │   ├── requests/        发给 Atlas 的请求 JSON
-│   │   ├── operations/      Atlas 返回结果（已去掉带签名的临时下载链接）
+│   │   ├── operations/      Atlas 返回结果（已去掉签名链接，账号和项目 ID 换成 REDACTED）
 │   │   ├── views*/          补出的视角（views_a_offcenter 是偏心、作废的那一批）
 │   │   ├── studio/          网页版 Studio 手动生成的视角和英文场景描述
 │   │   ├── draft.spz        第一版草稿：8 个视角，±45°

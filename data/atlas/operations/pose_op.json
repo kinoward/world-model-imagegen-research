@@ -1,6 +1,6 @@
 {
  "id": "7b7af95ebdb345faa9903f0ff3aff717",
- "ownerId": "acct_5211fe3606004d939063c69adc94daa5",
+ "ownerId": "acct_REDACTED",
  "metadata": {
   "@type": "type.worldlabs.ai/wlt.marble.v2.images2PosedRGBD.metadata",
   "state": "SUCCEEDED",
@@ -48,21 +48,21 @@
     "depth": {
      "confidenceAsset": {
       "assetId": "asset_fff0924871fd23cbbd8caf02b6cfd615",
-      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_fff0924871fd23cbbd8caf02b6cfd615"
+      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_REDACTED/proj_REDACTED/asset_fff0924871fd23cbbd8caf02b6cfd615"
      },
      "depthAsset": {
       "assetId": "asset_a71d8bf4b51843583c9048975eff752b",
-      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_a71d8bf4b51843583c9048975eff752b"
+      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_REDACTED/proj_REDACTED/asset_a71d8bf4b51843583c9048975eff752b"
      }
     },
     "imageAsset": {
      "assetId": "asset_b252ea1a9c2cb69a972fb9fd798a2d5c",
-     "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_b252ea1a9c2cb69a972fb9fd798a2d5c"
+     "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_REDACTED/proj_REDACTED/asset_b252ea1a9c2cb69a972fb9fd798a2d5c"
     },
     "maskAsset": null
    }
   ],
   "poseRefinementAccepted": null
  },
- "name": "accounts/acct_5211fe3606004d939063c69adc94daa5/projects/proj_cbfbfae3ac2b42c883767e6501302771/operations/7b7af95ebdb345faa9903f0ff3aff717"
+ "name": "accounts/acct_REDACTED/projects/proj_REDACTED/operations/7b7af95ebdb345faa9903f0ff3aff717"
 }

@@ -1,6 +1,6 @@
 {
  "id": "830001079cbc47b9aca426b125a3bdae",
- "ownerId": "acct_5211fe3606004d939063c69adc94daa5",
+ "ownerId": "acct_REDACTED",
  "metadata": {
   "@type": "type.worldlabs.ai/wlt.marble.v2.atlasGenerate.metadata",
   "state": "SUCCEEDED",
@@ -43,16 +43,16 @@
     "depth": {
      "confidenceAsset": {
       "assetId": "asset_7e2c7a5c23f168ce672a721f82c77f7e",
-      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_7e2c7a5c23f168ce672a721f82c77f7e"
+      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_REDACTED/proj_REDACTED/asset_7e2c7a5c23f168ce672a721f82c77f7e"
      },
      "depthAsset": {
       "assetId": "asset_458dbea4c9b8494d59f950aaa69339eb",
-      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_458dbea4c9b8494d59f950aaa69339eb"
+      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_REDACTED/proj_REDACTED/asset_458dbea4c9b8494d59f950aaa69339eb"
      }
     },
     "imageAsset": {
      "assetId": "asset_adcdf3e442868c66cc3c9bbdd557032f",
-     "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_adcdf3e442868c66cc3c9bbdd557032f"
+     "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_REDACTED/proj_REDACTED/asset_adcdf3e442868c66cc3c9bbdd557032f"
     },
     "maskAsset": null
    },
@@ -84,16 +84,16 @@
     "depth": {
      "confidenceAsset": {
       "assetId": "asset_2027a4536963980c183a4f905ea1841e",
-      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_2027a4536963980c183a4f905ea1841e"
+      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_REDACTED/proj_REDACTED/asset_2027a4536963980c183a4f905ea1841e"
      },
      "depthAsset": {
       "assetId": "asset_777629efb1fc542ddbf563b4533f00df",
-      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_777629efb1fc542ddbf563b4533f00df"
+      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_REDACTED/proj_REDACTED/asset_777629efb1fc542ddbf563b4533f00df"
      }
     },
     "imageAsset": {
      "assetId": "asset_3de68983165378bdcba5be0d2cb3d745",
-     "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_3de68983165378bdcba5be0d2cb3d745"
+     "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_REDACTED/proj_REDACTED/asset_3de68983165378bdcba5be0d2cb3d745"
     },
     "maskAsset": null
    },
@@ -125,16 +125,16 @@
     "depth": {
      "confidenceAsset": {
       "assetId": "asset_7207d1e946a8f7049ad6e7d423809084",
-      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_7207d1e946a8f7049ad6e7d423809084"
+      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_REDACTED/proj_REDACTED/asset_7207d1e946a8f7049ad6e7d423809084"
      },
      "depthAsset": {
       "assetId": "asset_67b12fbc9b7897ce0e2f9b555c3fb87b",
-      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_67b12fbc9b7897ce0e2f9b555c3fb87b"
+      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_REDACTED/proj_REDACTED/asset_67b12fbc9b7897ce0e2f9b555c3fb87b"
      }
     },
     "imageAsset": {
      "assetId": "asset_8ca01bd2a80acec044d1464b1b923fbe",
-     "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_8ca01bd2a80acec044d1464b1b923fbe"
+     "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_REDACTED/proj_REDACTED/asset_8ca01bd2a80acec044d1464b1b923fbe"
     },
     "maskAsset": null
    },
@@ -166,16 +166,16 @@
     "depth": {
      "confidenceAsset": {
       "assetId": "asset_d8ff5db07d3a899f4c3dd63f58a9ba22",
-      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_d8ff5db07d3a899f4c3dd63f58a9ba22"
+      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_REDACTED/proj_REDACTED/asset_d8ff5db07d3a899f4c3dd63f58a9ba22"
      },
      "depthAsset": {
       "assetId": "asset_ab6ba1c569dd2c95e6cbe5a82dac0a68",
-      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_ab6ba1c569dd2c95e6cbe5a82dac0a68"
+      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_REDACTED/proj_REDACTED/asset_ab6ba1c569dd2c95e6cbe5a82dac0a68"
      }
     },
     "imageAsset": {
      "assetId": "asset_a0b0d3d9b31830b8b54f992dc8c2a421",
-     "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_a0b0d3d9b31830b8b54f992dc8c2a421"
+     "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_REDACTED/proj_REDACTED/asset_a0b0d3d9b31830b8b54f992dc8c2a421"
     },
     "maskAsset": null
    },
@@ -207,16 +207,16 @@
     "depth": {
      "confidenceAsset": {
       "assetId": "asset_8094dbd782728207f77c14ba6776f44e",
-      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_8094dbd782728207f77c14ba6776f44e"
+      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_REDACTED/proj_REDACTED/asset_8094dbd782728207f77c14ba6776f44e"
      },
      "depthAsset": {
       "assetId": "asset_a87baad4f640b45029f4745d750d7955",
-      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_a87baad4f640b45029f4745d750d7955"
+      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_REDACTED/proj_REDACTED/asset_a87baad4f640b45029f4745d750d7955"
      }
     },
     "imageAsset": {
      "assetId": "asset_14eeeccaec7e13a118069d762e33cb05",
-     "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_14eeeccaec7e13a118069d762e33cb05"
+     "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_REDACTED/proj_REDACTED/asset_14eeeccaec7e13a118069d762e33cb05"
     },
     "maskAsset": null
    },
@@ -248,16 +248,16 @@
     "depth": {
      "confidenceAsset": {
       "assetId": "asset_829a5aeec2150065836a5ac0000d41ef",
-      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_829a5aeec2150065836a5ac0000d41ef"
+      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_REDACTED/proj_REDACTED/asset_829a5aeec2150065836a5ac0000d41ef"
      },
      "depthAsset": {
       "assetId": "asset_b4a8cf2e680a93683f2ebc9f7439c2be",
-      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_b4a8cf2e680a93683f2ebc9f7439c2be"
+      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_REDACTED/proj_REDACTED/asset_b4a8cf2e680a93683f2ebc9f7439c2be"
      }
     },
     "imageAsset": {
      "assetId": "asset_59198de59647797dc10b6fedd206f03d",
-     "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_59198de59647797dc10b6fedd206f03d"
+     "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_REDACTED/proj_REDACTED/asset_59198de59647797dc10b6fedd206f03d"
     },
     "maskAsset": null
    }
@@ -265,5 +265,5 @@
   "promptUsed": "Luxury perfume product shot. A round, flat disc-shaped glass perfume bottle (about 9.5 cm wide, 5.5 cm thick) with a silver cylindrical cap, pale orange liquid with gold glitter, printed text \"EAU DES MERVEILLES\" and \"HERMÈS PARIS\". The bottle rests on its rounded edge on a cream-white tabletop and is tilted about 17 degrees to the left — keep this tilt in every view. Behind it is a plain beige wall, far away and heavily out of focus. Five loose white lily petals (single petals, no stems, no flowers) float around the bottle: two in front of it close to the camera and strongly blurred, three behind it. Warm soft light, streaky light and shadow on the tabletop, shallow depth of field.",
   "requestId": "2b27bcfe-a72a-4040-abcd-76fac1349aac"
  },
- "name": "accounts/acct_5211fe3606004d939063c69adc94daa5/projects/proj_cbfbfae3ac2b42c883767e6501302771/operations/830001079cbc47b9aca426b125a3bdae"
+ "name": "accounts/acct_REDACTED/projects/proj_REDACTED/operations/830001079cbc47b9aca426b125a3bdae"
 }
