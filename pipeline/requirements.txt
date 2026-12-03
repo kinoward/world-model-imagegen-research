@@ -1,0 +1,5 @@
+# 预处理与 Atlas 数据处理用到的 Python 依赖（本次调研实际版本：Python 3.12）
+numpy>=2.5
+opencv-python>=5.1
+onnxruntime>=1.32      # depth.py：Depth Anything V2 Small（ONNX，CPU）
+OpenEXR>=3.5           # 读写 Atlas 的 EXR 深度图
