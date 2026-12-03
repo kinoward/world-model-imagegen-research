@@ -1,0 +1,362 @@
+<meta charset="utf-8">
+<title>看图写代码建场景</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work：给团队看的技术验证，安静、准确
+   IDEA 取景对比台：原图、上次的分层、这次的代码建模并排，同一台相机一起转
+   PICTURE 三个竖版取景框；第三个框可以切到“看几何体”，直接看到模型写出来的场景
+   COLOUR 浅暖灰地，近黑字，香水琥珀橙作强调，补出/拉伸区域用品红
+   TYPE 系统中文黑体，数字 tabular-nums
+   LAYOUT 桌面三列取景框 + 控制条；手机两列（L1 / L3），原图收起 */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f0,#171512);--panel:light-dark(#ffffff,#221f1b);--ink:light-dark(#1b1916,#efebe4);--mute:light-dark(#6b655c,#a59d91);--line:light-dark(#e2ddd4,#37322b);--amber:light-dark(#c9600f,#f0913c);--mag:#d21fa8;--good:light-dark(#2f7d4a,#6cc48a);--warn:light-dark(#a86a00,#e2a84a);--bad:light-dark(#b8322a,#f07a6e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 10px;font-weight:700}
+h2{font-size:22px;line-height:1.25;margin:0 0 12px}
+.lead{font-size:17px;max-width:62em;margin:0}
+.lead b{color:var(--amber)}
+.stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.view{display:flex;flex-direction:column;gap:6px}
+.view h3{font-size:15px;margin:0;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.view h3 span{font-weight:400;color:var(--mute);font-size:13px}
+.frame{position:relative;aspect-ratio:971/1619;max-height:72vh;width:100%;margin:0 auto;border-radius:6px;overflow:hidden;background:#000;touch-action:none;cursor:grab}
+.frame:active{cursor:grabbing}
+.frame canvas,.frame img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.frame .txt{pointer-events:none}
+.frame img[hidden]{display:none}
+.frame .tag{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;padding:2px 8px;border-radius:4px;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--mute);margin:0}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px 24px;margin-top:18px;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.ctl label{display:flex;flex-direction:column;gap:4px;font-size:14px}
+.ctl .row{display:flex;justify-content:space-between}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--amber);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--amber);height:28px}
+.btns{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button{font:inherit;font-size:14px;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:36px}
+button:hover{border-color:var(--amber)}
+button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#fff}
+.chk{flex-direction:row!important;align-items:center;gap:8px!important}
+.chk input{width:18px;height:18px;accent-color:var(--amber)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;background:var(--mag);vertical-align:-1px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.g{color:var(--good);font-weight:600}.w{color:var(--warn);font-weight:600}.b{color:var(--bad);font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.pill{display:inline-block;font-size:12px;padding:1px 7px;border-radius:10px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.pill.p{border-color:var(--good);color:var(--good)}.pill.m{border-color:var(--amber);color:var(--amber)}
+a{color:var(--amber)}
+ul,ol{padding-left:1.3em;margin:.4em 0}
+li{margin:.3em 0}
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--mute);font-size:14px}
+pre{font-size:12px;line-height:1.5;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;overflow:auto;max-height:420px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 4px}
+.flow div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;font-size:14px}
+.flow b{display:block;font-size:15px;margin-bottom:4px}
+#err{display:none;color:var(--bad);margin-top:12px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.stage{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.v-orig{display:none!important}.flow{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:400;white-space:nowrap}}
+</style>
+
+<section class="band"><div class="wrap">
+  <h1>让模型看图、用代码搭 3D 场景</h1>
+  <p class="lead" id="lead"></p>
+
+  <div class="stage">
+    <div class="view v-orig"><h3>原图 <span>参考</span></h3><div class="frame"><img src="assets/original.jpg" alt="参考图：香水瓶、虚化白色花瓣、浅色台面"></div><p class="note">文字已由程序抠成独立图层</p></div>
+    <div class="view"><h3>L1 分层 <span>上次：深度图切三层</span></h3><div class="frame" id="f1"><span class="tag" id="t1">0°</span></div><p class="note">品红 = 补出来的背景</p></div>
+    <div class="view"><h3>L3 代码建模 <span>这次：模型写场景</span></h3><div class="frame" id="f3"><span class="tag" id="t3">0°</span></div><p class="note">品红 = 补出来的背景 / 原图里看不到的面</p></div>
+  </div>
+  <p id="err"></p>
+
+  <div class="ctl">
+    <label><span class="row">左右转 <output id="oy">0°</output></span><input type="range" id="yaw" min="-90" max="90" step="0.5" value="0"></label>
+    <label><span class="row">俯仰 <output id="op">0°</output></span><input type="range" id="pitch" min="-30" max="30" step="0.5" value="0"></label>
+    <div class="btns" id="presets" aria-label="左右转预设"></div>
+    <div class="btns">
+      <button id="swing" aria-pressed="false">来回摆动</button>
+      <button id="side" aria-pressed="false">俯瞰整个场景（L3）</button>
+      <button id="reset">复位</button>
+    </div>
+    <div class="btns">
+      <label class="chk"><input type="checkbox" id="showGeo"> 看几何体（L3）</label>
+      <label class="chk"><input type="checkbox" id="showText" checked> 文字层</label>
+      <label class="chk"><input type="checkbox" id="showFlag"> <span class="sw"></span> 标出补出 / 看不到的区域</label>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div>
+    <h2 id="verdict"></h2>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>相机动作</th><th>L1 分层</th><th>L3 代码建模</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <p class="note" style="margin-top:8px">无头 Chrome 按角度截图后目测，绕瓶身中心转。“可用”指当作 AI 出图的构图参考没问题，不是直接当成片。</p>
+  </div>
+  <div style="margin-top:32px">
+    <h2>模型看图写了什么，程序补了什么</h2>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>物体</th><th>模型看出来的</th><th>程序量出来的</th><th>建成</th></tr></thead>
+      <tbody id="objs"></tbody>
+    </table></div>
+    <details><summary>模型输出的场景描述原文（scene.json）</summary><pre id="spec"></pre></details>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>建议的做法：模型定结构，程序定尺寸，像素用原图</h2>
+  <div class="flow">
+    <div><b>1 模型看图</b>说出有哪些东西、各是什么形状（平面 / 扁球 / 圆柱 / 薄片）、谁在前谁在后、相机大概从哪看。输出一份场景描述。</div>
+    <div><b>2 程序量尺寸</b>用遮罩、椭圆拟合、透视关系算出准确位置和大小；模型只给粗框和常识（如瓶子厚度）。</div>
+    <div><b>3 原图投影</b>每个几何体的颜色都从原图按原相机投上去，0° 时和原图逐像素一致，不靠程序材质去“画”。</div>
+    <div><b>4 渲染对比</b>把 0° 渲染和原图、遮罩比对，差得多的物体让模型重写那一项，循环几轮。</div>
+  </div>
+  <ul id="issues"></ul>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>开源社区里的类似方案</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>项目</th><th>做什么</th><th>和我们的差别</th></tr></thead>
+    <tbody id="oss"></tbody>
+  </table></div>
+  <p class="note" style="margin-top:8px">2026-12 检索。论文的数字来自论文自己，没有独立复现。</p>
+</div></section>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+{
+const LEAD = '问题：让主会话模型（或 Codex）看原图，用 three.js 代码把场景搭出来，行不行？结论：<b>可行，但要分工</b>。模型负责判断画面里有什么、各是什么形状、谁在前谁在后、相机从哪看；程序负责量准尺寸；颜色直接用原图像素投到几何体上。右边的 L3 就是这样做的：我（主会话模型）看图写出一份场景描述，再用代码搭起来。左右能转 <b>±15°</b>、俯仰 <b>±12°</b>，上次的 L1 只能到 ±10° / ±4°。如果只靠模型写代码、用程序材质去“画”颜色，做不到和原图一致。';
+const VERDICT = '实测：L3 左右 ±15°、俯仰 ±12° 内可用';
+const RESULTS = [
+  ['0°', ['g','和原图一致'], ['g','和原图一致']],
+  ['左右 ±5°', ['g','自然'], ['g','自然']],
+  ['左右 ±10°', ['g','基本自然，瓶身边缘轻微毛刺'], ['g','自然，瓶子是完整的实体']],
+  ['左右 ±15°', ['w','瓶身边缘撕裂，瓶底拉丝'], ['g','基本自然；瓶子侧边是拉长的边缘像素，看着像玻璃侧壁']],
+  ['左右 ±25°', ['b','不可用，瓶子像贴纸'], ['w','瓶子仍完整，但出现两个瓶盖（投影重影），画面边缘有补图痕迹']],
+  ['俯仰 ±4°', ['g','自然'], ['g','自然']],
+  ['俯仰 ±8°', ['b','台面和花瓣变弯'], ['g','台面保持平直']],
+  ['俯仰 ±12°', ['b','不可用'], ['g','基本自然，瓶肩贴图略拉长']],
+];
+const OBJS = [
+  ['相机', '从上往下看约 12°：瓶盖顶和瓶肩本来是圆，图里压成了扁椭圆', '把瓶底接触点算回画面是 y=1505，原图约 1500，说明 12° 这个判断是自洽的', '透视相机，24° 视角'],
+  ['瓶身', '扁圆球；厚度约为宽度的 0.6（常识）；向左歪 17°；真实宽度约 9.5 cm', '椭圆拟合：中心 (503, 1228)，半径 313×293 px，由此算出离相机 58 cm', '椭球 4.8×4.5×2.9 cm'],
+  ['瓶盖', '银色圆柱，顶面中心大约在 (362, 762)', '长度按透视换算', '圆柱 + 瓶颈'],
+  ['台面', '水平；左侧 y≈1300 那条亮边是后边缘', '高度取“正好托住瓶底”；后边缘在瓶子后面约 10 cm', '水平面 + 前立面'],
+  ['背景', '竖直的墙，虚化最重，所以最远（约为瓶子距离的 2.6 倍）', '挖掉瓶子和花瓣后，由程序补全', '竖直平面，1.4 m 外'],
+  ['花瓣 ×5', '粗轮廓；2 片在瓶子前、3 片在瓶子后；按虚化和遮挡关系给出距离倍数', '按“比背景亮多少”抠出半透明边缘；用编号图让每片只取自己的像素', '5 张薄片，0.45× ~ 1.5× 瓶子距离'],
+];
+const ISSUES = [
+  '<b>模型擅长的是结构和常识。</b>这张图里，深度模型给不出、而视觉模型能给出的信息有：瓶子是扁球，厚度约为宽度的 0.6；台面是水平面；背景是竖直墙；哪片花瓣在前、哪片在后。L1 的台面会弯、瓶子会撕，根源就是缺这些信息。',
+  '<b>模型不擅长的是精确数字。</b>模型目测出的花瓣轮廓、瓶子位置都只是粗框，直接用会错位。这里由程序拟合椭圆、按亮度抠花瓣。IR3D-Bench 的结论也一样：模型会用工具，弱在精度。',
+  '<b>颜色必须用原图投影。</b>VIGA、img2threejs 这类项目的材质是程序“画”出来的，和原图像素差很多，不符合“忠实还原”的要求。投影的代价是：原图里看不到的面，只能拉伸边缘像素（如瓶子侧边）或者靠补图（如花瓣、瓶子身后）。',
+  '<b>转到 25° 以上会出现投影重影。</b>原图里瓶盖挡住的那块瓶身，也被投上了瓶盖的像素，转大了就看到两个瓶盖。正式版要做“遮挡感知投影”：先从原相机渲一遍深度，被挡住的面改用补图或商品模型。',
+  '<b>花瓣的距离是模型估的。</b>这里按谁更虚、谁挡谁给了倍数。离镜头近的花瓣（左上角）转起来位移很大，这在物理上是对的，但倍数估错会显得飘。正式版可以从虚化程度定量算距离，模型只负责判断前后。',
+  '<b>可以用渲染对比做自检。</b>上面“瓶底算回 y=1505”就是一种自动校验。正式版把 0° 渲染和原图、遮罩逐个物体比对，哪个差得多，就让模型只重写那一项，循环几轮（VIGA、SEIG 都是这个思路）。',
+  '<b>成本：</b>这张图模型写一次场景描述就够用，程序准备贴图在本机不到 1 秒。物体多、有墙角透视的复杂场景，模型要改好几轮，API 成本会明显上升。',
+  '这个流程不依赖具体模型，换成 Codex 写场景描述也可以。这次只实测了主会话模型，没有和 Codex 对比效果。',
+];
+const OSS = [
+  ['<a href="https://arxiv.org/abs/2601.11109">VIGA</a> 2026', '模型从空场景开始写 Blender 代码，渲染后和参考图比，再改，循环到像为止', '思路最接近（写→渲染→比→改）。但用 Blender、材质是程序生成的，不追求和原图像素一致；作者说上限受模型空间感知能力限制'],
+  ['<a href="https://arxiv.org/abs/2606.02580">SEIG</a> 2026', '单张图 → 可编辑 Blender 程序，分几何、材质、构图、灯光四个阶段，每阶段有检查器', '用 Claude Opus 4.7。分阶段的思路值得借鉴；但成本高，早期错了会往后传，反光金属场景被排除在评测外'],
+  ['<a href="https://github.com/threedle/ll3m">LL3M</a> 2025（MIT）', '多个模型分工写 Blender Python 建单个物体，看渲染图自我修正', '单物体、文字驱动为主，不是从照片还原整个场景'],
+  ['img2threejs（Apache-2.0）', '一张物体图 → three.js 程序化模型，带渲染预览和对比打分，支持 Claude Code / Codex', '最贴近“看图写 three.js”。但只做单个物体，材质是程序画的，不用原图像素；仓库地址两处来源不一致，未核实'],
+  ['<a href="https://arxiv.org/abs/2411.19492">Diorama</a> 2024', '单张室内照片 → 模型生成场景图 + 检索 CAD 模型 + 优化摆放', '靠模型库替换物体，违反我们“不用替身资产”的约束；摆放优化思路可用'],
+  ['<a href="https://ir3d-bench.github.io">IR3D-Bench</a> 2025', '评测 20 多个视觉模型“看图写场景代码”的能力', '结论：模型会用工具，弱在精确度（位置、尺寸）；多轮修正有帮助。印证“模型定结构、程序定尺寸”'],
+];
+
+const $ = id => document.getElementById(id);
+const qs = new URLSearchParams(location.search);
+const S = { yaw: +(qs.get('yaw') || 0), pitch: +(qs.get('pitch') || 0), flag: qs.get('flag') === '1', text: qs.get('text') !== '0', geo: qs.get('geo') === '1' };
+const FOVY = 24, GX = 220, GY = 366;
+const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('加载失败：' + src)); i.src = src; });
+const pixels = (img, w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, w, h); return x.getImageData(0, 0, w, h).data; };
+const sampler = (data, w, h, ch) => (u, v) => { const x = Math.min(w - 1, Math.round(u * (w - 1))), y = Math.min(h - 1, Math.round(v * (h - 1))); return data[(y * w + x) * 4 + ch] / 255; };
+const tex = img => { const t = new THREE.Texture(img); t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; t.needsUpdate = true; return t; };
+
+Promise.all([fetch('assets/meta.json').then(r => r.json()), fetch('assets/scene.json').then(r => r.json()),
+  ...['bg.jpg', 'bottle.webp', 'fg.webp', 'depth.png', 'depth_fg.png', 'filled.png', 'text.webp', 'bg_scene.jpg', 'petals.webp', 'filled_scene.png', 'petal_id.png'].map(f => loadImg('assets/' + f))])
+.then(([meta, spec, bg, bottle, fg, dPack, dFg, filled, text, bgS, petals, filledS, petalId]) => {
+  $('spec').textContent = JSON.stringify(spec, null, 1);
+  const W = meta.w, H = meta.h, A = W / H, tY = Math.tan(FOVY * Math.PI / 360), tX = tY * A, P = meta.pad;
+  const ray = (u, v) => new THREE.Vector3((u - .5) * 2 * tX, (.5 - v) * 2 * tY, -1);
+  const uShow = { value: S.flag ? 1 : 0 }, uGeo = { value: S.geo ? 1 : 0 };   // 两个视图共用的开关
+
+  // ================= L1：上次的分层（深度图切三层），原样保留做对比 =================
+  const L1 = (() => {
+    const DW = 364, DH = 608, toO = t => t * (1 + 2 * P) - P;
+    const pk = pixels(dPack, DW, DH), pf = pixels(dFg, DW, DH), pfl = pixels(filled, DW, DH);
+    const dBg = sampler(pk, DW, DH, 1), dBot = sampler(pk, DW, DH, 2), dFgS = sampler(pf, DW, DH, 0), fill = sampler(pfl, DW, DH, 0);
+    const Z0 = 10, db = meta.bottleDepth, dist = d => Z0 / Math.max(0.25, 1 + 0.9 * (d - db));
+    const vs = `attribute float flag;varying vec2 vUv;varying float vF;void main(){vUv=uv;vF=flag;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+    const fs = `uniform sampler2D map;uniform float show;varying vec2 vUv;varying float vF;void main(){vec4 c=texture2D(map,vUv);if(c.a<.03)discard;gl_FragColor=vec4(mix(c.rgb,vec3(.82,.12,.66),show*clamp(vF,0.,1.)*.6),c.a);}`;
+    const layer = (img, depthAt, flagAt, order) => {
+      const g = new THREE.PlaneGeometry(1, 1, GX, GY), n = (GX + 1) * (GY + 1);
+      const p = g.attributes.position, uv = g.attributes.uv, f = new Float32Array(n);
+      for (let i = 0; i < n; i++) { const u = uv.getX(i), v = 1 - uv.getY(i), r = ray(toO(u), toO(v)).multiplyScalar(dist(depthAt(u, v))); p.setXYZ(i, r.x, r.y, r.z); f[i] = flagAt ? flagAt(u, v) : 0; }
+      g.setAttribute('flag', new THREE.BufferAttribute(f, 1));
+      const m = new THREE.ShaderMaterial({ uniforms: { map: { value: tex(img) }, show: uShow }, vertexShader: vs, fragmentShader: fs, transparent: order > 0, depthTest: order === 0, side: THREE.DoubleSide });
+      const mesh = new THREE.Mesh(g, m); mesh.renderOrder = order; mesh.frustumCulled = false; return mesh;
+    };
+    return { pivot: ray(meta.pivot[0] / W, meta.pivot[1] / H).multiplyScalar(Z0), near: .5, far: 200,
+      meshes: [layer(bg, dBg, fill, 0), layer(bottle, dBot, null, 1), layer(fg, dFgS, null, 2)] };
+  })();
+
+  // ================= L3：按模型写的场景描述，用代码搭几何体 =================
+  const L3 = (() => {
+    const m = spec.measured, cam = spec.camera, sb = spec.bottle;
+    const f = (H / 2) / tY;                                   // 焦距（像素）
+    const at = (px, py, z) => ray(px / W, py / H).multiplyScalar(z);   // 像素 + 相机前方距离 -> 3D 点
+    const th = cam.pitchDown * Math.PI / 180;
+    const up = new THREE.Vector3(0, Math.cos(th), Math.sin(th));        // 世界“上”（原相机坐标系里）
+    const fwd = new THREE.Vector3(0, Math.sin(th), -Math.cos(th));      // 世界水平“前”
+    const side = new THREE.Vector3(1, 0, 0);
+
+    // 瓶子：真实宽度定标 -> 距离；程序量的椭圆定位置和大小；模型给厚度、歪的方向
+    const [rxPx, ryPx] = m.bodyRadiusPx, Zb = f * sb.realWidthCm / (2 * rxPx), cmPerPx = Zb / f;
+    const C = at(m.bodyCenter[0], m.bodyCenter[1], Zb);
+    const Rx = rxPx * cmPerPx, Ry = ryPx * cmPerPx, Rz = Rx * sb.thicknessRatio;
+    const dx = sb.capTop[0] - m.bodyCenter[0], dy = sb.capTop[1] - m.bodyCenter[1];
+    const roll = Math.atan2(-dx, -dy);                                  // 瓶子在画面里向左歪的角度
+    const ax = up.clone().applyAxisAngle(new THREE.Vector3(0, 0, 1), roll).normalize();
+    const toCam = C.clone().negate().normalize();
+    const bz = toCam.clone().sub(ax.clone().multiplyScalar(toCam.dot(ax))).normalize(), bx = new THREE.Vector3().crossVectors(ax, bz);
+    const basis = new THREE.Matrix4().makeBasis(bx, ax, bz).setPosition(C);
+    const capLen = Math.hypot(dx, dy) * cmPerPx / Math.cos(th), capR = sb.capRadiusPx * cmPerPx;
+    const parts = [];
+    const body = new THREE.SphereGeometry(1, 128, 96); body.scale(Rx * 1.03, Ry * 1.03, Rz * 1.03); parts.push(body);
+    const neck = new THREE.CylinderGeometry(capR * .6, capR * .6, Ry * .25, 48); neck.translate(0, Ry * .95, 0); parts.push(neck);
+    const capH = capLen - Ry * .98, capG = new THREE.CylinderGeometry(capR * 1.04, capR * 1.04, capH, 64); capG.translate(0, Ry * .98 + capH / 2, 0); parts.push(capG);
+
+    // 台面：水平面，正好托住瓶底；后边缘由模型指出的那条亮边算出
+    const ext = Math.hypot(Rx * bx.dot(up), Ry * ax.dot(up), Rz * bz.dot(up));
+    const hp = C.dot(up) - ext;
+    const edgeY = (spec.platform.backEdge[0][1] + spec.platform.backEdge[1][1]) / 2;
+    const er = ray(.5, edgeY / H), dBack = er.clone().multiplyScalar(hp / er.dot(up)).dot(fwd);
+    const quad = (o, a, b) => { const g = new THREE.BufferGeometry(), p = []; for (const [s, t] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) p.push(...o.clone().add(a.clone().multiplyScalar(s)).add(b.clone().multiplyScalar(t)).toArray()); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.computeVertexNormals(); return g; };
+    const plat = quad(side.clone().multiplyScalar(-60).add(fwd.clone().multiplyScalar(2)).add(up.clone().multiplyScalar(hp)), side.clone().multiplyScalar(120), fwd.clone().multiplyScalar(dBack - 2));
+    const front = quad(side.clone().multiplyScalar(-60).add(fwd.clone().multiplyScalar(dBack)).add(up.clone().multiplyScalar(hp)), side.clone().multiplyScalar(120), up.clone().multiplyScalar(-30));
+    // 背景墙：竖直平面，距离按模型判断的虚化程度
+    const dWall = C.dot(fwd) * spec.wall.distanceRatio;
+    const wall = quad(side.clone().multiplyScalar(-600).add(fwd.clone().multiplyScalar(dWall)).add(up.clone().multiplyScalar(hp - 300)), side.clone().multiplyScalar(1200), up.clone().multiplyScalar(900));
+
+    // 投影材质：几何体的颜色从原图按原相机投上去
+    const proj = new THREE.PerspectiveCamera(FOVY, A, .1, 5000); proj.updateMatrixWorld(); proj.updateProjectionMatrix();
+    const vs = `uniform mat4 proj;varying vec4 vP;varying vec3 vW;varying vec3 vN;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vN=normalize(mat3(modelMatrix)*normal);vP=proj*w;gl_Position=projectionMatrix*viewMatrix*w;}`;
+    const fs = `uniform sampler2D map,fillMap,idMap;uniform float pid;uniform float useFill,show,geo,grazing,cut;uniform vec4 box;uniform vec3 tint;varying vec4 vP;varying vec3 vW;varying vec3 vN;
+      void main(){if(vP.w<=0.)discard;vec2 uv=clamp(.5+vP.xy/vP.w*.5/${(1 + 2 * P).toFixed(3)},0.,1.);
+        if(uv.x<box.x||uv.x>box.z||uv.y<box.y||uv.y>box.w)discard;
+        if(pid>0.&&abs(texture2D(idMap,uv).r*255./40.-pid)>.5)discard;
+        vec4 c=texture2D(map,uv);if(c.a<.03&&(geo<.5||cut>.5))discard;
+        float fl=useFill*texture2D(fillMap,uv).r;
+        if(grazing>0.){float d=dot(normalize(vN),normalize(-vW));fl=max(fl,smoothstep(.3,.05,d));}
+        vec3 col=mix(c.rgb,vec3(.82,.12,.66),show*clamp(fl,0.,1.)*.6);
+        if(geo>0.){vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;col=tint*(.35+.65*max(dot(n,normalize(vec3(.4,.8,.6))),0.))+vec3(.82,.12,.66)*show*clamp(fl,0.,1.)*.4;}
+        gl_FragColor=vec4(col,geo>0.&&cut<.5?1.:c.a);}`;
+    const fillT = tex(filledS), idT = tex(petalId), mats = [];
+    idT.minFilter = idT.magFilter = THREE.NearestFilter; idT.generateMipmaps = false;
+    const mat = (img, o = {}) => { const mm = new THREE.ShaderMaterial({ uniforms: { proj: { value: new THREE.Matrix4().multiplyMatrices(proj.projectionMatrix, proj.matrixWorldInverse) }, map: { value: tex(img) }, fillMap: { value: fillT }, idMap: { value: idT }, pid: { value: o.pid || 0 }, useFill: { value: o.fill ? 1 : 0 }, grazing: { value: o.grazing ? 1 : 0 }, cut: { value: o.cut ? 1 : 0 }, show: uShow, geo: uGeo, box: { value: new THREE.Vector4(...(o.box || [0, 0, 1, 1])) }, tint: { value: new THREE.Color(o.tint || '#bbb') } }, vertexShader: vs, fragmentShader: fs, transparent: !!o.transparent, depthWrite: !o.transparent || o.depthWrite, side: THREE.DoubleSide }); mats.push(mm); return mm; };
+    const meshes = [];
+    const add = (g, mm, order = 0, M) => { const me = new THREE.Mesh(g, mm); if (M) me.applyMatrix4(M); me.renderOrder = order; me.frustumCulled = false; meshes.push(me); return me; };
+    add(wall, mat(bgS, { fill: 1, tint: '#9a9378' }));
+    add(plat, mat(bgS, { fill: 1, tint: '#d9d3c4' }));
+    add(front, mat(bgS, { fill: 1, tint: '#b9b2a2' }));
+    const bMat = mat(bottle, { grazing: 1, transparent: true, depthWrite: true, tint: '#e0913a' });
+    parts.forEach((g, i) => add(g, i === 2 ? mat(bottle, { grazing: 1, transparent: true, depthWrite: true, tint: '#c8ccd2' }) : bMat, 1, basis));
+    // 花瓣：每片一张薄片，距离 = 瓶子距离 × 模型判断的倍数；只投自己那块
+    const pad = 1 + 2 * P, toPadU = x => (x / W + P) / pad, toPadV = y => 1 - (y / H + P) / pad;
+    spec.petals.forEach((pt, i) => {
+      let [x, y, w, h] = m.petalBoxes[i]; let x0 = x, y0 = y, x1 = x + w, y1 = y + h;
+      if (x0 <= 1) x0 = -W * P; if (y0 <= 1) y0 = -H * P; if (x1 >= W - 1) x1 = W * (1 + P); if (y1 >= H - 1) y1 = H * (1 + P);
+      const z = Zb * pt.distanceRatio, o = at(x0, y1, z), a = at(x1, y1, z).sub(o), b = at(x0, y0, z).sub(o);
+      add(quad(o, a, b), mat(petals, { transparent: true, cut: 1, pid: i + 1, box: [toPadU(x0), toPadV(y1), toPadU(x1), toPadV(y0)], tint: pt.front ? '#f4efe2' : '#d8d0bd' }), 2);
+    });
+    // 原相机视锥（只在“看几何体”时显示），帮助看清相机和各物体的前后关系
+    const pv = new THREE.PerspectiveCamera(FOVY, A, 1, dWall / Math.cos(th)); pv.updateMatrixWorld(); pv.updateProjectionMatrix();
+    const helper = new THREE.CameraHelper(pv); helper.setColors(new THREE.Color('#f0913c'), new THREE.Color('#f0913c'), new THREE.Color('#f0913c'), new THREE.Color('#f0913c'), new THREE.Color('#f0913c'));
+    helper.frustumCulled = false; helper.userData.helper = true; meshes.push(helper);
+    const contact = C.clone().sub(up.clone().multiplyScalar(ext)).project(proj);
+    const over = { pos: side.clone().multiplyScalar(95).add(up.clone().multiplyScalar(80)).add(fwd.clone().multiplyScalar(-45)), look: fwd.clone().multiplyScalar(C.dot(fwd) * .75).add(up.clone().multiplyScalar(hp * .6)), up };
+    return { pivot: C, near: 1, far: 3000, meshes, over,
+      info: { Zb, Rx, Ry, Rz, hp, dBack, dWall, roll: roll * 180 / Math.PI, contactPx: [(contact.x + 1) / 2 * W, (1 - contact.y) / 2 * H] } };
+  })();
+  document.body.dataset.l3 = JSON.stringify(L3.info, (k, v) => typeof v === 'number' ? +v.toFixed(2) : v);
+
+  function view(el, L) {
+    const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    r.outputColorSpace = THREE.LinearSRGBColorSpace; r.setPixelRatio(Math.min(2, devicePixelRatio));
+    el.prepend(r.domElement);
+    const ti = text.cloneNode(); ti.className = 'txt'; ti.alt = ''; ti.hidden = !S.text; el.append(ti);
+    const scene = new THREE.Scene(); L.meshes.forEach(m => scene.add(m));
+    const cam = new THREE.PerspectiveCamera(FOVY, A, L.near, L.far);
+    const fit = () => { const w = el.clientWidth, h = el.clientHeight; if (w && h) r.setSize(w, h, false); };
+    new ResizeObserver(fit).observe(el); fit(); drag(el);
+    return { ti, draw() {
+      if (overview && L.over) { cam.fov = 50; cam.updateProjectionMatrix(); cam.up.copy(L.over.up); cam.position.copy(L.over.pos); cam.lookAt(L.over.look); r.render(scene, cam); return; }
+      if (cam.fov !== FOVY) { cam.fov = FOVY; cam.updateProjectionMatrix(); }
+      const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(S.pitch * Math.PI / 180, S.yaw * Math.PI / 180, 0, 'YXZ'));
+      cam.position.copy(L.pivot).add(L.pivot.clone().negate().applyQuaternion(q)); cam.quaternion.copy(q); r.render(scene, cam);
+    } };
+  }
+  const views = [view($('f1'), L1), view($('f3'), L3)];
+  const helperOn = on => L3.meshes.forEach(m => { if (m.userData.helper) m.visible = on; });
+
+  let dirty = true, overview = false, booting = true;
+  const fmt = x => `${x.toFixed(1).replace('.0', '')}°`;
+  const sync = () => {
+    if (overview && !booting) setOver(false);
+    $('yaw').value = S.yaw; $('pitch').value = S.pitch;
+    $('oy').textContent = fmt(S.yaw); $('op').textContent = fmt(S.pitch);
+    $('t1').textContent = $('t3').textContent = S.pitch ? `左右 ${fmt(S.yaw)} · 俯仰 ${fmt(S.pitch)}` : fmt(S.yaw);
+    document.querySelectorAll('#presets button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.a === S.yaw && !S.pitch));
+    dirty = true;
+  };
+  function drag(el) {
+    let p = null;
+    el.addEventListener('pointerdown', e => { p = [e.clientX, e.clientY, S.yaw, S.pitch]; el.setPointerCapture(e.pointerId); stopSwing(); });
+    el.addEventListener('pointermove', e => { if (!p) return; const s = 70 / el.clientWidth;
+      S.yaw = Math.max(-90, Math.min(90, Math.round((p[2] - (e.clientX - p[0]) * s) * 2) / 2));
+      S.pitch = Math.max(-30, Math.min(30, Math.round((p[3] - (e.clientY - p[1]) * s) * 2) / 2)); sync(); });
+    el.addEventListener('pointerup', () => p = null); el.addEventListener('pointercancel', () => p = null);
+  }
+  $('presets').innerHTML = [-20, -10, -5, 0, 5, 10, 20].map(a => `<button data-a="${a}">${a > 0 ? '+' : ''}${a}°</button>`).join('');
+  $('presets').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; stopSwing(); S.yaw = +b.dataset.a; S.pitch = 0; sync(); });
+  $('yaw').oninput = e => { stopSwing(); S.yaw = +e.target.value; sync(); };
+  $('pitch').oninput = e => { S.pitch = +e.target.value; sync(); };
+  $('showFlag').checked = S.flag; $('showText').checked = S.text; $('showGeo').checked = S.geo;
+  $('showFlag').onchange = e => { uShow.value = e.target.checked ? 1 : 0; dirty = true; };
+  $('showGeo').onchange = e => { uGeo.value = e.target.checked ? 1 : 0; dirty = true; };
+  $('showText').onchange = e => views.forEach(v => v.ti.hidden = !e.target.checked);
+  const setOver = on => { overview = on; if (on) $('t3').textContent = '俯瞰'; $('side').setAttribute('aria-pressed', on); if (on) { uGeo.value = 1; $('showGeo').checked = true; } $('showText').checked = !on; views.forEach(v => v.ti.hidden = on); dirty = true; };
+  $('side').onclick = () => { stopSwing(); setOver(!overview); };
+  $('reset').onclick = () => { stopSwing(); S.yaw = 0; S.pitch = 0; setOver(false); uGeo.value = 0; $('showGeo').checked = false; sync(); };
+  let swing = null;
+  const stopSwing = () => { swing = null; $('swing').setAttribute('aria-pressed', 'false'); };
+  $('swing').onclick = () => { if (swing) return stopSwing(); swing = performance.now(); $('swing').setAttribute('aria-pressed', 'true'); };
+  const loop = t => {
+    if (swing) { S.yaw = Math.round(Math.sin((t - swing) / 1400) * 15 * 2) / 2; sync(); }
+    if (dirty) { helperOn(uGeo.value > 0); views.forEach(v => v.draw()); dirty = false; }
+    requestAnimationFrame(loop);
+  };
+  sync(); if (qs.get('side') === '1') setOver(true); booting = false;
+  requestAnimationFrame(loop);
+  document.body.dataset.ready = '1';
+}).catch(e => { $('err').style.display = 'block'; $('err').textContent = '3D 画面加载失败：' + e.message; console.error(e); });
+
+$('lead').innerHTML = LEAD; $('verdict').textContent = VERDICT;
+$('rows').innerHTML = RESULTS.map(([a, l1, l3]) => `<tr><td class="n" data-l="相机">${a}</td><td data-l="L1"><span class="${l1[0]}">${l1[1]}</span></td><td data-l="L3"><span class="${l3[0]}">${l3[1]}</span></td></tr>`).join('');
+$('objs').innerHTML = OBJS.map(([a, b, c, d]) => `<tr><td data-l="物体"><b>${a}</b></td><td data-l="模型"><span>${b}</span></td><td data-l="程序"><span>${c}</span></td><td data-l="建成">${d}</td></tr>`).join('');
+$('issues').innerHTML = ISSUES.map(t => `<li>${t}</li>`).join('');
+$('oss').innerHTML = OSS.map(([a, b, c]) => `<tr><td data-l="项目"><b>${a}</b></td><td data-l="做什么">${b}</td><td data-l="差别">${c}</td></tr>`).join('');
+}
+</script>
