@@ -26,6 +26,7 @@ a{color:inherit}
 .card span{color:var(--mute);font-size:14px;margin-left:6px}
 .card p{margin:6px 0 0;font-size:15px}
 footer{margin-top:32px;font-size:14px;color:var(--mute)}
+footer p{margin:0 0 8px}
 html[lang=en] [lang=zh-CN].t,html[lang=zh-CN] [lang=en].t{display:none}
 </style>
 </head>
@@ -67,8 +68,14 @@ html[lang=en] [lang=zh-CN].t,html[lang=zh-CN] [lang=en].t{display:none}
 <p>模型看图写出场景描述，程序用简单几何体搭出来，再把原图像素投上去。最多撑到约 ±15°。</p>
 </a>
 
-<footer class="t" lang="en">Write-up, lessons and source: <a href="https://github.com/kinoward/world-model-imagegen-research">github.com/kinoward/world-model-imagegen-research</a></footer>
-<footer class="t" lang="zh-CN">调研说明、经验文档和源码：<a href="https://github.com/kinoward/world-model-imagegen-research/blob/main/README.zh-CN.md">github.com/kinoward/world-model-imagegen-research</a></footer>
+<footer class="t" lang="en">
+<p>Thanks to <a href="https://www.worldlabs.ai">World Labs</a> for the Atlas world model and the <a href="https://github.com/sparkjsdev/spark">Spark</a> splat renderer, and to <a href="https://threejs.org">three.js</a> and its contributors. This is an independent study, not affiliated with either.</p>
+<p>Write-up, lessons and source: <a href="https://github.com/kinoward/world-model-imagegen-research">github.com/kinoward/world-model-imagegen-research</a></p>
+</footer>
+<footer class="t" lang="zh-CN">
+<p>感谢 <a href="https://www.worldlabs.ai">World Labs</a> 提供 Atlas 世界模型和 <a href="https://github.com/sparkjsdev/spark">Spark</a> 高斯泼溅渲染器，感谢 <a href="https://threejs.org">three.js</a> 及其贡献者。本项目是独立调研，与两者没有隶属关系。</p>
+<p>调研说明、经验文档和源码：<a href="https://github.com/kinoward/world-model-imagegen-research/blob/main/README.zh-CN.md">github.com/kinoward/world-model-imagegen-research</a></p>
+</footer>
 </main>
 <script>
 (() => {
