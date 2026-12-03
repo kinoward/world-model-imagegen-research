@@ -4,46 +4,92 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>world-model-imagegen-research</title>
+<meta name="description" content="Live previews of a feasibility study: one reference image, a 3D scene from a world model, and sharp product shots from any camera angle.">
+<link rel="alternate" hreflang="en" href="https://kinoward.github.io/world-model-imagegen-research/?lang=en">
+<link rel="alternate" hreflang="zh-CN" href="https://kinoward.github.io/world-model-imagegen-research/?lang=zh">
 <style>
 :root{--bg:#f6f5f2;--card:#fff;--ink:#1b1c1b;--mute:#6b6f6c;--line:#e2e0da;--accent:#c2410c}
 @media (prefers-color-scheme: dark){:root{--bg:#121313;--card:#1b1d1c;--ink:#eef0ee;--mute:#9aa29e;--line:#2a2e2c;--accent:#f97316}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"PingFang SC","Noto Sans SC",system-ui,sans-serif}
-main{max-width:760px;margin:0 auto;padding:48px 16px 64px}
-h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,-apple-system,"PingFang SC","Noto Sans SC",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+.bar{display:flex;justify-content:flex-end;margin-bottom:32px}
+.switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card)}
+.switch a{font-size:14px;padding:4px 14px;border-radius:999px;color:var(--mute);text-decoration:none}
+.switch a[aria-current]{background:var(--ink);color:var(--bg)}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em;overflow-wrap:anywhere}
 .sub{color:var(--mute);margin:0 0 32px}
 a{color:inherit}
 .card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:14px;text-decoration:none}
 .card:hover{border-color:var(--accent)}
 .card b{font-size:17px}
-.card span{color:var(--mute);font-size:14px}
+.card span{color:var(--mute);font-size:14px;margin-left:6px}
 .card p{margin:6px 0 0;font-size:15px}
-.alt{font-size:14px;color:var(--mute);margin:-6px 0 18px 4px}
 footer{margin-top:32px;font-size:14px;color:var(--mute)}
+html[lang=en] [lang=zh-CN].t,html[lang=zh-CN] [lang=en].t{display:none}
 </style>
 </head>
 <body>
 <main>
+<div class="bar"><nav class="switch" aria-label="Language / 语言">
+<a href="?lang=en" lang="en" hreflang="en" data-set="en">English</a>
+<a href="?lang=zh" lang="zh-CN" hreflang="zh-CN" data-set="zh-CN">中文</a>
+</nav></div>
+
 <h1>world-model-imagegen-research</h1>
-<p class="sub">Live previews of the research pages · 调研页面在线预览</p>
+<p class="sub t" lang="en">Live previews from a finished feasibility study: one reference image → a 3D scene you can orbit → sharp product shots from any camera angle.</p>
+<p class="sub t" lang="zh-CN">一个已经结束的技术可行性调研的在线预览：一张参考图 → 可转动的 3D 场景 → 任意机位的清晰商品图。</p>
 
-<a class="card" href="app/demo.html">
-<b>3D scene viewer</b> <span>3D 验证页</span>
-<p>The reference image rebuilt by a world model: orbit 360°, drag and rotate the bottle, compare virtual views with the final images. First load is about 10 MB.</p>
+<a class="card t" lang="en" href="app/demo.en.html">
+<b>3D scene viewer</b><span>main result</span>
+<p>The reference image rebuilt by a world model: orbit 360°, drag and rotate the bottle, and compare virtual views with the final images. First load is about 10 MB.</p>
+</a>
+<a class="card t" lang="zh-CN" href="app/demo.html">
+<b>3D 验证页</b><span>主要成果</span>
+<p>世界模型从参考图重建的 3D 场景：可 360° 转动，瓶子可拖动、旋转，旁边对比虚拟视角和成品图。首次加载约 10 MB。</p>
 </a>
 
-<a class="card" href="archive/l1-layers/index.en.html">
-<b>L1 · Depth layers</b> <span>L1 深度分层</span>
-<p>Early route: the image split into layers by depth, turned side by side with the original.</p>
+<a class="card t" lang="en" href="archive/l1-layers/index.en.html">
+<b>L1 · Depth layers</b><span>early route</span>
+<p>The image split into layers by depth and turned side by side with the original. Holds up to about ±10°.</p>
 </a>
-<p class="alt"><a href="archive/l1-layers/index.html">中文版</a></p>
-
-<a class="card" href="archive/l3-code-scene/index.html">
-<b>L3 · Model-written scene</b> <span>L3 看图写代码建场景（中文）</span>
-<p>Early route: a model reads the image and writes the scene, which code builds from simple geometry.</p>
+<a class="card t" lang="zh-CN" href="archive/l1-layers/index.html">
+<b>L1 · 深度分层</b><span>早期路线</span>
+<p>按深度把图切成几层，和原图并排一起转。最多撑到约 ±10°。</p>
 </a>
 
-<footer>Write-up, lessons and source: <a href="https://github.com/kinoward/world-model-imagegen-research">github.com/kinoward/world-model-imagegen-research</a></footer>
+<a class="card t" lang="en" href="archive/l3-code-scene/index.en.html">
+<b>L3 · Model-written scene</b><span>early route</span>
+<p>A model reads the image and writes a scene description; code builds it from simple shapes with the original pixels projected on. Holds up to about ±15°.</p>
+</a>
+<a class="card t" lang="zh-CN" href="archive/l3-code-scene/index.html">
+<b>L3 · 看图写代码建场景</b><span>早期路线</span>
+<p>模型看图写出场景描述，程序用简单几何体搭出来，再把原图像素投上去。最多撑到约 ±15°。</p>
+</a>
+
+<footer class="t" lang="en">Write-up, lessons and source: <a href="https://github.com/kinoward/world-model-imagegen-research">github.com/kinoward/world-model-imagegen-research</a></footer>
+<footer class="t" lang="zh-CN">调研说明、经验文档和源码：<a href="https://github.com/kinoward/world-model-imagegen-research/blob/main/README.zh-CN.md">github.com/kinoward/world-model-imagegen-research</a></footer>
 </main>
+<script>
+(() => {
+  const pick = () => {
+    const q = new URLSearchParams(location.search).get("lang");
+    if (q) return q.startsWith("zh") ? "zh-CN" : "en";
+    try { const s = localStorage.getItem("lang"); if (s) return s; } catch (e) {}
+    return (navigator.languages || [navigator.language]).some(l => /^zh/i.test(l)) ? "zh-CN" : "en";
+  };
+  const set = (lang, save) => {
+    document.documentElement.lang = lang;
+    document.title = lang === "zh-CN" ? "world-model-imagegen-research · 在线预览" : "world-model-imagegen-research · Live previews";
+    document.querySelectorAll("[data-set]").forEach(a => a.dataset.set === lang ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+    if (save) { try { localStorage.setItem("lang", lang); } catch (e) {} }
+  };
+  document.querySelectorAll("[data-set]").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault(); set(a.dataset.set, true);
+    history.replaceState(null, "", "?lang=" + (a.dataset.set === "zh-CN" ? "zh" : "en"));
+  }));
+  set(pick(), false);
+})();
+</script>
 </body>
 </html>
