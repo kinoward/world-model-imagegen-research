@@ -168,6 +168,15 @@ All pages are online in English and Chinese at **[GitHub Pages](https://kinoward
 
 Star History updates this chart automatically. [Explore the interactive chart](https://www.star-history.com/?repos=kinoward%2Fworld-model-imagegen-research&type=date)
 
+## Acknowledgments
+
+This study stands on the work of these teams:
+
+- **[World Labs](https://www.worldlabs.ai)**: the **Atlas** world model and its Developer API turned one reference image into 19 new views and a 3D scene you can orbit 360°. That step is the core of this study. The 3D demo also renders the scene with **[Spark](https://github.com/sparkjsdev/spark)**, World Labs' open-source Gaussian splat renderer for three.js.
+- **[three.js](https://threejs.org)** ([mrdoob/three.js](https://github.com/mrdoob/three.js)) and its contributors: every interactive page here, from the early L1 and L3 demos to the 3D viewer, is built on three.js.
+
+Thank you for making these tools available. This is an independent study, not affiliated with or endorsed by World Labs or the three.js project.
+
 ## License
 
 [MIT](LICENSE)
