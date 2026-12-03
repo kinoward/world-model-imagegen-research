@@ -96,7 +96,8 @@ html[lang=en] [lang=zh-CN].t,html[lang=zh-CN] [lang=en].t{display:none}
 <a href="?lang=zh" lang="zh-CN" hreflang="zh-CN" data-set="zh-CN">中文</a>
 </nav></div>
 
-<h1>world-model-imagegen-research</h1>
+<h1 class="t" lang="en">world-model-imagegen-research</h1>
+<h1 class="t" lang="zh-CN">世界模型 × 商品图生成调研</h1>
 <p class="sub t" lang="en">Live previews from a technical feasibility study (research only, not a product): one reference image → a 3D scene you can orbit → sharp product shots from any camera angle.</p>
 <p class="sub t" lang="zh-CN">技术可行性调研（只做技术验证，不是产品）的在线预览：一张参考图 → 可转动的 3D 场景 → 任意机位的清晰商品图。</p>
 
@@ -146,7 +147,7 @@ html[lang=en] [lang=zh-CN].t,html[lang=zh-CN] [lang=en].t{display:none}
   };
   const set = (lang, save) => {
     document.documentElement.lang = lang;
-    document.title = lang === "zh-CN" ? "world-model-imagegen-research · 在线预览" : "world-model-imagegen-research · Live previews";
+    document.title = lang === "zh-CN" ? "世界模型 × 商品图生成调研 · 在线预览" : "world-model-imagegen-research · Live previews";
     document.querySelectorAll("[data-set]").forEach(a => a.dataset.set === lang ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
     if (save) { try { localStorage.setItem("lang", lang); } catch (e) {} }
   };
