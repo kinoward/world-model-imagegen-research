@@ -1,0 +1,235 @@
+{
+ "contextFrames": [
+  {
+   "imageAsset": {
+    "assetId": "asset_b252ea1a9c2cb69a972fb9fd798a2d5c"
+   },
+   "depth": {
+    "depthAsset": {
+     "assetId": "asset_a71d8bf4b51843583c9048975eff752b"
+    }
+   },
+   "camera": {
+    "intrinsics": {
+     "cx": 360.0,
+     "cy": 640.0,
+     "fx": 1393.564453125,
+     "fy": 1392.6572265625,
+     "height": 1280,
+     "width": 720
+    },
+    "extrinsics": {
+     "position": [
+      0.0,
+      0.2267240583896637,
+      0.0
+     ],
+     "quaternion": [
+      -0.10452846326765347,
+      -0.0,
+      -0.0,
+      0.9945218953682733
+     ],
+     "coordinateSystem": "rub"
+    }
+   }
+  }
+ ],
+ "targetCameras": [
+  {
+   "intrinsics": {
+    "cx": 360.0,
+    "cy": 640.0,
+    "fx": 1393.564453125,
+    "fy": 1392.6572265625,
+    "height": 1280,
+    "width": 720
+   },
+   "extrinsics": {
+    "position": [
+     -0.12609,
+     0.22672,
+     -0.01325
+    ],
+    "quaternion": [
+     -0.103956,
+     -0.103956,
+     -0.010926,
+     0.989074
+    ],
+    "coordinateSystem": "rub"
+   }
+  },
+  {
+   "intrinsics": {
+    "cx": 360.0,
+    "cy": 640.0,
+    "fx": 1393.564453125,
+    "fy": 1392.6572265625,
+    "height": 1280,
+    "width": 720
+   },
+   "extrinsics": {
+    "position": [
+     0.12609,
+     0.22672,
+     -0.01325
+    ],
+    "quaternion": [
+     -0.103956,
+     0.103956,
+     0.010926,
+     0.989074
+    ],
+    "coordinateSystem": "rub"
+   }
+  },
+  {
+   "intrinsics": {
+    "cx": 360.0,
+    "cy": 640.0,
+    "fx": 1393.564453125,
+    "fy": 1392.6572265625,
+    "height": 1280,
+    "width": 720
+   },
+   "extrinsics": {
+    "position": [
+     -0.24667,
+     0.22672,
+     -0.05243
+    ],
+    "quaternion": [
+     -0.102244,
+     -0.206773,
+     -0.021733,
+     0.972789
+    ],
+    "coordinateSystem": "rub"
+   }
+  },
+  {
+   "intrinsics": {
+    "cx": 360.0,
+    "cy": 640.0,
+    "fx": 1393.564453125,
+    "fy": 1392.6572265625,
+    "height": 1280,
+    "width": 720
+   },
+   "extrinsics": {
+    "position": [
+     0.24667,
+     0.22672,
+     -0.05243
+    ],
+    "quaternion": [
+     -0.102244,
+     0.206773,
+     0.021733,
+     0.972789
+    ],
+    "coordinateSystem": "rub"
+   }
+  },
+  {
+   "intrinsics": {
+    "cx": 360.0,
+    "cy": 640.0,
+    "fx": 1393.564453125,
+    "fy": 1392.6572265625,
+    "height": 1280,
+    "width": 720
+   },
+   "extrinsics": {
+    "position": [
+     0.0,
+     0.33007,
+     -0.0316
+    ],
+    "quaternion": [
+     -0.190809,
+     0.0,
+     0.0,
+     0.981627
+    ],
+    "coordinateSystem": "rub"
+   }
+  },
+  {
+   "intrinsics": {
+    "cx": 360.0,
+    "cy": 640.0,
+    "fx": 1393.564453125,
+    "fy": 1392.6572265625,
+    "height": 1280,
+    "width": 720
+   },
+   "extrinsics": {
+    "position": [
+     0.0,
+     0.14107,
+     0.01204
+    ],
+    "quaternion": [
+     -0.034899,
+     0.0,
+     0.0,
+     0.999391
+    ],
+    "coordinateSystem": "rub"
+   }
+  },
+  {
+   "intrinsics": {
+    "cx": 360.0,
+    "cy": 640.0,
+    "fx": 1393.564453125,
+    "fy": 1392.6572265625,
+    "height": 1280,
+    "width": 720
+   },
+   "extrinsics": {
+    "position": [
+     -0.15079,
+     0.30987,
+     -0.04369
+    ],
+    "quaternion": [
+     -0.172163,
+     -0.128543,
+     -0.022666,
+     0.976383
+    ],
+    "coordinateSystem": "rub"
+   }
+  },
+  {
+   "intrinsics": {
+    "cx": 360.0,
+    "cy": 640.0,
+    "fx": 1393.564453125,
+    "fy": 1392.6572265625,
+    "height": 1280,
+    "width": 720
+   },
+   "extrinsics": {
+    "position": [
+     0.15079,
+     0.30987,
+     -0.04369
+    ],
+    "quaternion": [
+     -0.172163,
+     0.128543,
+     0.022666,
+     0.976383
+    ],
+    "coordinateSystem": "rub"
+   }
+  }
+ ],
+ "returnDepth": true,
+ "prompt": "Luxury perfume product shot. A round, flat disc-shaped glass perfume bottle (about 9.5 cm wide, 5.5 cm thick) with a silver cylindrical cap, pale orange liquid with gold glitter, printed text \"EAU DES MERVEILLES\" and \"HERM\u00c8S PARIS\". The bottle rests on its rounded edge on a cream-white tabletop and is tilted about 17 degrees to the left \u2014 keep this tilt in every view. Behind it is a plain beige wall, far away and heavily out of focus. Five loose white lily petals (single petals, no stems, no flowers) float around the bottle: two in front of it close to the camera and strongly blurred, three behind it. Warm soft light, streaky light and shadow on the tabletop, shallow depth of field.",
+ "enhancePrompt": false
+}
