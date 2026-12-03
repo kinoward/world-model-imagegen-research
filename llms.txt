@@ -1,0 +1,52 @@
+# world-model-imagegen-research
+
+> A finished technical feasibility study, not a product: turn one reference product image into a 3D Gaussian splat scene with a world model (World Labs Atlas), set the camera and product placement in three.js, and let an image model render sharp product shots from any angle. Includes measured results, real costs, live demos and lessons learned.
+
+Key findings, all measured on one perfume reference image:
+
+- One image can become a scene you can orbit 360°: Atlas generated 19 new views and fused them into a draft Gaussian splat in about 30 seconds.
+- The product can be split out of the splat by position rules and dragged, rotated and raised in three.js with the Spark renderer.
+- The draft 3D render is too blurry for a final image. Giving the blurry virtual view plus the original image to an image model fixed holes, shadows and blur; in 4 of 4 tests the camera angle and the text on the bottle stayed correct.
+- A scene costs from about $0.55 (Atlas Developer API, 1,000 credits = $1), paid once; the 500-credit draft reconstruction is the floor.
+- Lighting is baked into the splat and cannot be edited in three.js; it can only be described in the image prompt.
+- Routes without a world model (depth layers, a model-written scene of simple shapes) only turned about ±10–15° before breaking.
+
+Status: complete, rarely updated. License: MIT. The READMEs and demo pages are in English and Chinese; the lesson documents and the reproduce guide are in Chinese.
+
+## Overview
+
+- [README (English)](README.md): the question, results at a glance, how the study progressed, open problems
+- [README (Chinese)](README.zh-CN.md): the same overview in Chinese
+- [Run and reproduce](docs/reproduce.md): local demo, URL parameters, folder layout and commands to rerun each stage (Chinese)
+
+## Lessons (Chinese)
+
+- [01 Solution design](docs/lessons/01-solution-design.md): why an explicit, editable 3D scene sets the camera and an image model adds realism
+- [02 Single-image 2.5D](docs/lessons/02-single-image-2.5d.md): depth relief and layered parallax, measured angle limits
+- [03 Model-written scenes](docs/lessons/03-vlm-scene-coding.md): a vision model describes the scene, code measures and builds it
+- [04 World model: Atlas](docs/lessons/04-world-labs-atlas.md): Atlas API workflow, draft tier, camera pose and depth scale pitfalls
+- [05 Gaussian splats in three.js](docs/lessons/05-gaussian-splat-in-threejs.md): rendering with Spark, splitting out and moving the product, baked lighting
+- [06 From virtual view to final image](docs/lessons/06-render-to-final-image.md): prompt and results of redrawing the blurry view with an image model
+- [07 Cost](docs/lessons/07-cost.md): measured credits per scene and per final image
+- [08 Chat control](docs/lessons/08-chat-agent-control.md): what a chat agent could control precisely and what it cannot
+- [09 Research practices](docs/lessons/09-research-practices.md): verifying with screenshots and real bills, cleaning process data
+
+## Live demos
+
+- [3D viewer (English)](https://kinoward.github.io/world-model-imagegen-research/app/demo.en.html): orbit the Atlas scene, move the bottle, compare virtual views with final images
+- [L1 depth layers (English)](https://kinoward.github.io/world-model-imagegen-research/archive/l1-layers/index.en.html): early 2.5D route
+- [L3 model-written scene (English)](https://kinoward.github.io/world-model-imagegen-research/archive/l3-code-scene/index.en.html): early code-built route
+
+## Code
+
+- [app/demo.en.html](app/demo.en.html): the three.js + Spark viewer, including splitting the product out of the splat
+- [pipeline/atlas/atlas_api.py](pipeline/atlas/atlas_api.py): standard-library client for the Atlas Developer API
+- [pipeline/atlas/mk_targets.py](pipeline/atlas/mk_targets.py): orbit camera targets for side and back views
+- [pipeline/codex/run.sh](pipeline/codex/run.sh): renders a final image from a virtual view with Codex image_gen
+- [pipeline/codex/prompt.txt](pipeline/codex/prompt.txt): the final-image prompt
+
+## Optional
+
+- [Atlas API documentation excerpts](docs/atlas-api/quickstart.md): copies taken during the study; check World Labs' official docs for current details
+- [Process data](https://github.com/kinoward/world-model-imagegen-research/tree/main/data): Atlas requests and responses, generated views, splat scenes, final images
+- [Citation metadata](CITATION.cff)
