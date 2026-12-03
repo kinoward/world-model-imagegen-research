@@ -8,6 +8,8 @@
 
 A finished feasibility study. What remains are measured results and lessons learned.
 
+**[▶ Open the live 3D demo](https://kinoward.github.io/world-model-imagegen-research/app/demo.html)** · [All online previews](https://kinoward.github.io/world-model-imagegen-research/)
+
 ![status](https://img.shields.io/badge/status-archived_·_no_longer_maintained-6b7280)
 ![type](https://img.shields.io/badge/type-research_·_not_a_product-8b5cf6)
 ![three.js](https://img.shields.io/badge/three.js-Gaussian_Splats-000000?logo=three.js)
@@ -34,7 +36,7 @@ The approach: use a world model to turn the reference image into an editable 3D 
 
 The research is finished. The repository is kept as an archive and will not be updated. It contains two things worth keeping:
 
-- **A demo you can open.** A perfume ad image rebuilt into a 3D scene that can be orbited 360°, with a draggable product, shown next to the final images an image model produced.
+- **A demo you can open.** A perfume ad image rebuilt into a 3D scene that can be orbited 360°, with a draggable product, shown next to the final images an image model produced. [Open it online](https://kinoward.github.io/world-model-imagegen-research/app/demo.html).
 - **A set of lesson documents.** Each technical route has its own document in [`docs/lessons/`](docs/lessons/), covering the method, measured data, pitfalls and limits. The documents are written in Chinese.
 
 ## Results at a glance
@@ -60,7 +62,8 @@ First we tried methods that run entirely on a local machine: using depth estimat
 
 **Result:** at most about ±15° of rotation. Anything not visible in the original image has to be filled in, and the fill is blurry.
 
-📖 [02 Single-image 2.5D](docs/lessons/02-single-image-2.5d.md) · [03 Model-written scenes](docs/lessons/03-vlm-scene-coding.md)
+📖 [02 Single-image 2.5D](docs/lessons/02-single-image-2.5d.md) · [03 Model-written scenes](docs/lessons/03-vlm-scene-coding.md)<br>
+▶ Online: [L1 layers](https://kinoward.github.io/world-model-imagegen-research/archive/l1-layers/index.en.html) · [L3 code-built scene](https://kinoward.github.io/world-model-imagegen-research/archive/l3-code-scene/index.html) (Chinese)
 
 </td>
 <td width="50%"><img src="docs/images/l1-l3.jpg" alt="Original image, layered version and code-built scene, each rotated 15°"></td>
@@ -88,7 +91,8 @@ We render the 3D scene in three.js, split the product out as a separate object, 
 
 **Result:** camera angle and placement can both be controlled precisely. But moving the product leaves a hole where it stood, and its shadow does not follow it.
 
-📖 [05 Gaussian splats in three.js](docs/lessons/05-gaussian-splat-in-threejs.md)
+📖 [05 Gaussian splats in three.js](docs/lessons/05-gaussian-splat-in-threejs.md)<br>
+▶ Online: [3D demo](https://kinoward.github.io/world-model-imagegen-research/app/demo.html)
 
 </td>
 <td><img src="docs/images/world-model-viewer.jpg" alt="3D demo page: 1:1 viewport, preset camera angles and product moving"></td>
@@ -158,7 +162,7 @@ Each document stands on its own. It opens with a one-sentence conclusion; the bo
 | `archive/` | Demo pages from the early routes |
 | `inputs/` | Reference image |
 
-To open the demo, run `start.sh` from the project root. See [Run and reproduce](docs/reproduce.md) (in Chinese) for details.
+All demo pages are online at **[GitHub Pages](https://kinoward.github.io/world-model-imagegen-research/)**; the 3D demo loads about 10 MB the first time. To run them locally, run `start.sh` from the project root. See [Run and reproduce](docs/reproduce.md) (in Chinese) for details.
 
 ## License
 

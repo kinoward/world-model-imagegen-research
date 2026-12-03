@@ -8,6 +8,8 @@
 
 一个已经结束的技术可行性调研，留下的是实测结论和踩坑经验。
 
+**[▶ 在线打开 3D 验证页](https://kinoward.github.io/world-model-imagegen-research/app/demo.html)** · [全部在线预览](https://kinoward.github.io/world-model-imagegen-research/)
+
 ![status](https://img.shields.io/badge/状态-已归档_·_不再更新-6b7280)
 ![type](https://img.shields.io/badge/性质-技术调研_·_非产品-8b5cf6)
 ![three.js](https://img.shields.io/badge/three.js-Gaussian_Splats-000000?logo=three.js)
@@ -34,7 +36,7 @@
 
 调研已经结束，仓库作为归档保存，不再更新。它的价值在两部分：
 
-- **一个可以打开的验证 demo**：一张香水广告图被重建成可 360° 转动的 3D 场景，产品可以拖动，旁边是图片模型修出的成品图；
+- **一个可以打开的验证 demo**：一张香水广告图被重建成可 360° 转动的 3D 场景，产品可以拖动，旁边是图片模型修出的成品图，可以[在线打开](https://kinoward.github.io/world-model-imagegen-research/app/demo.html)；
 - **一组技术经验文档**：每条技术路线的做法、实测数据、踩过的坑和适用边界，都单独记录在 [`docs/lessons/`](docs/lessons/) 里。
 
 ## 结论速览
@@ -60,7 +62,8 @@
 
 **结果**：最多只能转约 ±15°。原图里看不到的部分只能靠补，而且补得很糊。
 
-📖 [02 单图 2.5D](docs/lessons/02-single-image-2.5d.md) · [03 看图写代码建场景](docs/lessons/03-vlm-scene-coding.md)
+📖 [02 单图 2.5D](docs/lessons/02-single-image-2.5d.md) · [03 看图写代码建场景](docs/lessons/03-vlm-scene-coding.md)<br>
+▶ 在线：[L1 分层](https://kinoward.github.io/world-model-imagegen-research/archive/l1-layers/index.html) · [L3 代码建模](https://kinoward.github.io/world-model-imagegen-research/archive/l3-code-scene/index.html)
 
 </td>
 <td width="50%"><img src="docs/images/l1-l3.jpg" alt="原图、分层、代码建模转 15° 的对比"></td>
@@ -88,7 +91,8 @@
 
 **结果**：机位和摆放都能精确控制。但产品挪走后原位置有空洞，影子也不会跟着走。
 
-📖 [05 高斯泼溅进 three.js](docs/lessons/05-gaussian-splat-in-threejs.md)
+📖 [05 高斯泼溅进 three.js](docs/lessons/05-gaussian-splat-in-threejs.md)<br>
+▶ 在线：[3D 验证页](https://kinoward.github.io/world-model-imagegen-research/app/demo.html)
 
 </td>
 <td><img src="docs/images/world-model-viewer.jpg" alt="3D 验证页：1:1 视口、预设机位、移动产品"></td>
@@ -158,7 +162,7 @@
 | `archive/` | 早期路线的验证页面 |
 | `inputs/` | 参考图 |
 
-想打开 demo，在项目根目录运行 `start.sh` 即可；具体说明见 [运行与复现](docs/reproduce.md)。
+所有 demo 页面都已发布在 **[GitHub Pages](https://kinoward.github.io/world-model-imagegen-research/)**，3D 验证页首次加载约 10 MB。想在本机运行，在项目根目录运行 `start.sh` 即可；具体说明见 [运行与复现](docs/reproduce.md)。
 
 ## 许可证
 

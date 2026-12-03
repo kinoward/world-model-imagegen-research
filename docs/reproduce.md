@@ -6,6 +6,19 @@
 
 ---
 
+## 在线预览
+
+不用安装，直接打开 GitHub Pages：
+
+| 页面 | 地址 |
+|---|---|
+| 入口 | https://kinoward.github.io/world-model-imagegen-research/ |
+| 3D 验证页 | https://kinoward.github.io/world-model-imagegen-research/app/demo.html |
+| L1 深度分层 | https://kinoward.github.io/world-model-imagegen-research/archive/l1-layers/index.html（英文版 `index.en.html`） |
+| L3 代码建模 | https://kinoward.github.io/world-model-imagegen-research/archive/l3-code-scene/index.html |
+
+下面的 URL 参数在线上同样可用，例如 `https://kinoward.github.io/world-model-imagegen-research/app/demo.html?az=-30&el=10`。Pages 直接发布 `main` 分支的根目录，根目录的 `.nojekyll` 让 GitHub 原样托管文件。
+
 ## 启动本地网页 demo
 
 ```bash
@@ -29,7 +42,7 @@
 
 ### 归档页面
 
-L1、L3 两个早期页面通过 `fetch` 读取素材，直接双击 html 打不开。要进入对应目录启动静态服务：
+L1、L3 两个早期页面可以直接在线打开（见上文）。在本机看时，它们通过 `fetch` 读取素材，直接双击 html 打不开，要进入对应目录启动静态服务：
 
 ```bash
 cd archive/l1-layers && python3 -m http.server     # 或 archive/l3-code-scene
@@ -41,6 +54,7 @@ cd archive/l1-layers && python3 -m http.server     # 或 archive/l3-code-scene
 .
 ├── README.md                英文说明（默认）
 ├── README.zh-CN.md          中文说明
+├── index.html               GitHub Pages 入口页
 ├── start.sh                 一键启动本地网页 demo
 ├── app/                     网页 demo（3D 验证页）
 │   ├── demo.html            Atlas 3D 场景：360° 预览、拆产品、挪动、Codex 对比
