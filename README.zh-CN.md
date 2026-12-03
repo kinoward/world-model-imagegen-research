@@ -160,6 +160,10 @@
 
 想打开 demo，在项目根目录运行 `start.sh` 即可；具体说明见 [运行与复现](docs/reproduce.md)。
 
+## 许可证
+
+[MIT](LICENSE)
+
 ---
 
 <sub>参考图是第三方品牌的商品图，版权归原权利人。</sub>

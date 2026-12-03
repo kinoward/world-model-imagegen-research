@@ -160,6 +160,10 @@ Each document stands on its own. It opens with a one-sentence conclusion; the bo
 
 To open the demo, run `start.sh` from the project root. See [Run and reproduce](docs/reproduce.md) (in Chinese) for details.
 
+## License
+
+[MIT](LICENSE)
+
 ---
 
 <sub>The reference image is a product image of a third-party brand. Its copyright belongs to the original rights holder.</sub>
