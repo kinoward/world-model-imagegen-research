@@ -1,0 +1,11 @@
+You are given two images.
+Image 1 (render): a rough, blurry 3D render of a perfume product scene from a virtual camera. It defines the EXACT camera angle, the square 1:1 framing, and the position, size, orientation and tilt of every object.
+Image 2 (reference): the original high-quality product photo of the same perfume bottle and scene.
+
+Task: use your built-in image generation tool to create ONE new square (1:1, about 1024x1024) photorealistic luxury e-commerce product photo that:
+- keeps Image 1's camera viewpoint, framing, object placement and the bottle's orientation and tilt exactly (do not re-center, zoom or re-frame);
+- restores the sharp detail, materials and lighting of Image 2: clear round flat glass bottle with pale orange liquid and gold glitter, silver cylindrical cap, red printed text "EAU DES MERVEILLES" and gold "HERMÈS PARIS", spelled correctly and wrapped on the bottle surface as seen from this angle;
+- removes render artifacts (blur, holes, smears, floating fragments) while keeping the beige wall, cream tabletop and white lily petals roughly where Image 1 shows them;
+- adds no new text, watermark or extra objects.
+
+Save the generated image as final.png in the current working directory (copy it there if the tool saves elsewhere). Do not draw it with code. Reply with only the absolute path of final.png.
