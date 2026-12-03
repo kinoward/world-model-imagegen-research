@@ -17,7 +17,7 @@
 | L1 深度分层 | https://kinoward.github.io/world-model-imagegen-research/archive/l1-layers/index.html | `index.en.html` |
 | L3 代码建模 | https://kinoward.github.io/world-model-imagegen-research/archive/l3-code-scene/index.html | `index.en.html` |
 
-入口页按浏览器语言自动显示中文或英文，`?lang=` 参数和页面上的切换按钮可以改。其余页面顶部都有中英文切换链接，切换时保留 URL 参数。英文版是中文版的翻译，两版的脚本逻辑相同，改动时要两边一起改。
+入口页按浏览器语言自动显示中文或英文，`?lang=` 参数和页面上的切换按钮可以改。其余页面顶部有返回入口页和 GitHub 仓库的链接，以及中英文切换链接（切换时保留 URL 参数）。英文版是中文版的翻译，两版的脚本逻辑相同，改动时要两边一起改。
 
 下面的 URL 参数在线上同样可用，例如 `https://kinoward.github.io/world-model-imagegen-research/app/demo.html?az=-30&el=10`。Pages 直接发布 `main` 分支的根目录，根目录的 `.nojekyll` 让 GitHub 原样托管文件。
 
