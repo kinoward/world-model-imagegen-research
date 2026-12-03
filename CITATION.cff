@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this research, please cite it as below."
+type: software
+title: "world-model-imagegen-research: one reference image to an orbitable 3D scene to sharp product shots from any camera angle"
+abstract: >-
+  A technical feasibility study, not a product. One reference product image is
+  turned into a 3D Gaussian splat scene with a world model (World Labs Atlas),
+  the camera and product placement are set in three.js, and an image model
+  renders the sharp final image. Includes measured results, costs, live demos
+  and lessons learned.
+authors:
+  - given-names: Kino
+    family-names: Ward
+    alias: kinoward
+repository-code: "https://github.com/kinoward/world-model-imagegen-research"
+url: "https://kinoward.github.io/world-model-imagegen-research/"
+license: MIT
+date-released: "2026-12-03"
+keywords:
+  - world model
+  - World Labs Atlas
+  - image to 3D
+  - 3D Gaussian splatting
+  - novel view synthesis
+  - three.js
+  - virtual camera
+  - product photography
+  - image generation
