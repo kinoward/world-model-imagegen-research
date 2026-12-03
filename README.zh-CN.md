@@ -8,7 +8,7 @@
 
 一个已经结束的技术可行性调研，留下的是实测结论和踩坑经验。
 
-**[▶ 在线打开 3D 验证页](https://kinoward.github.io/world-model-imagegen-research/app/demo.html)** · [全部在线预览](https://kinoward.github.io/world-model-imagegen-research/)
+**[▶ 在线打开 3D 验证页](https://kinoward.github.io/world-model-imagegen-research/app/demo.html)** · [全部在线预览](https://kinoward.github.io/world-model-imagegen-research/?lang=zh)
 
 ![status](https://img.shields.io/badge/状态-已归档_·_不再更新-6b7280)
 ![type](https://img.shields.io/badge/性质-技术调研_·_非产品-8b5cf6)
@@ -163,7 +163,7 @@
 | `archive/` | 早期路线的验证页面 |
 | `inputs/` | 参考图 |
 
-所有 demo 页面都已发布在 **[GitHub Pages](https://kinoward.github.io/world-model-imagegen-research/)**，3D 验证页首次加载约 10 MB。想在本机运行，在项目根目录运行 `start.sh` 即可；具体说明见 [运行与复现](docs/reproduce.md)。
+所有 demo 页面都已发布在 **[GitHub Pages](https://kinoward.github.io/world-model-imagegen-research/?lang=zh)**，每个页面都有中英文两版，右上角可以切换；3D 验证页首次加载约 10 MB。想在本机运行，在项目根目录运行 `start.sh` 即可；具体说明见 [运行与复现](docs/reproduce.md)。
 
 ## 贡献者
 
