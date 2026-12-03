@@ -47,4 +47,4 @@
 
 - 各步骤是做什么的：[04 世界模型](04-world-labs-atlas.md)
 - 出图方式的效果：[06 从虚拟视角到成品图](06-render-to-final-image.md)
-- 对话流程里如何控制出图次数：[08 对话控制](08-chat-agent-control.md)
+- 为什么要先调好再出图：[08 对话控制](08-chat-agent-control.md)
