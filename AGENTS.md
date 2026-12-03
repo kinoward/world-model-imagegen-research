@@ -25,7 +25,7 @@
 
 | 项目 | 位置 / 状态 |
 |---|---|
-| 页面元数据 | 7 个页面都有 `description`、`canonical`、`hreflang`、Open Graph、Twitter card；入口页另有 JSON-LD（`SoftwareSourceCode`） |
+| 页面元数据 | 7 个页面都有 `description`、`canonical`、`hreflang`、Open Graph、Twitter card，以及指向根目录 `favicon.svg` 的网站图标；入口页另有 JSON-LD（`SoftwareSourceCode`） |
 | 社交预览图 | `docs/images/social-preview.png`（1280×640），所有页面的 `og:image` 指向它；同一张图也已上传到 GitHub 仓库设置里的 Social preview |
 | AI 摘要 | 根目录 `llms.txt`（llmstxt.org 格式，链接用相对路径） |
 | 引用信息 | `CITATION.cff`（GitHub 显示 "Cite this repository"） |

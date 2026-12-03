@@ -61,6 +61,7 @@ cd archive/l1-layers && python3 -m http.server     # 或 archive/l3-code-scene
 ├── index.html               GitHub Pages 入口页（中英文切换）
 ├── llms.txt                 给 AI 和搜索工具读的项目摘要与文档索引（llmstxt.org 格式）
 ├── sitemap.xml              Pages 页面清单
+├── favicon.svg              网站图标（7 个页面共用）
 ├── CITATION.cff             引用信息（GitHub 显示为 Cite this repository）
 ├── google6d45aa6be9177845.html     Google Search Console 验证文件，不要删除
 ├── a96eb4ed4f19631ef8558cee6d939564.txt  IndexNow 密钥文件（向 Bing 等搜索引擎提交页面用），不要删除
