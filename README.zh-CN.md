@@ -15,6 +15,7 @@
 ![three.js](https://img.shields.io/badge/three.js-Gaussian_Splats-000000?logo=three.js)
 ![World Labs](https://img.shields.io/badge/World_Labs-Atlas-2563eb)
 ![Codex](https://img.shields.io/badge/Codex-image__gen-10a37f)
+![Stars](https://img.shields.io/github/stars/kinoward/world-model-imagegen-research?style=flat&label=Stars&color=1679A3)
 
 <br>
 
@@ -163,6 +164,25 @@
 | `inputs/` | 参考图 |
 
 所有 demo 页面都已发布在 **[GitHub Pages](https://kinoward.github.io/world-model-imagegen-research/)**，3D 验证页首次加载约 10 MB。想在本机运行，在项目根目录运行 `start.sh` 即可；具体说明见 [运行与复现](docs/reproduce.md)。
+
+## 贡献者
+
+<p>
+  <img src="https://github.com/kinoward.png?size=96" width="40" height="40" align="middle" alt=""> &nbsp;<strong>Kino Ward</strong> · <a href="https://github.com/kinoward">@kinoward</a>
+</p>
+
+## Star 趋势
+
+<p align="center">
+  <a href="https://www.star-history.com/?repos=kinoward%2Fworld-model-imagegen-research&amp;type=date">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=kinoward/world-model-imagegen-research&amp;type=date&amp;theme=dark">
+      <img src="https://api.star-history.com/chart?repos=kinoward/world-model-imagegen-research&amp;type=date" width="680" alt="world-model-imagegen-research 的 GitHub Star 数量随日期变化的折线图">
+    </picture>
+  </a>
+</p>
+
+图表由 Star History 自动更新。[查看交互图表](https://www.star-history.com/?repos=kinoward%2Fworld-model-imagegen-research&type=date)
 
 ## 许可证
 

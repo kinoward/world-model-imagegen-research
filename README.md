@@ -15,6 +15,7 @@ A finished feasibility study. What remains are measured results and lessons lear
 ![three.js](https://img.shields.io/badge/three.js-Gaussian_Splats-000000?logo=three.js)
 ![World Labs](https://img.shields.io/badge/World_Labs-Atlas-2563eb)
 ![Codex](https://img.shields.io/badge/Codex-image__gen-10a37f)
+![Stars](https://img.shields.io/github/stars/kinoward/world-model-imagegen-research?style=flat&label=Stars&color=1679A3)
 
 <br>
 
@@ -163,6 +164,25 @@ Each document stands on its own. It opens with a one-sentence conclusion; the bo
 | `inputs/` | Reference image |
 
 All demo pages are online at **[GitHub Pages](https://kinoward.github.io/world-model-imagegen-research/)**; the 3D demo loads about 10 MB the first time. To run them locally, run `start.sh` from the project root. See [Run and reproduce](docs/reproduce.md) (in Chinese) for details.
+
+## Contributors
+
+<p>
+  <img src="https://github.com/kinoward.png?size=96" width="40" height="40" align="middle" alt=""> &nbsp;<strong>Kino Ward</strong> · <a href="https://github.com/kinoward">@kinoward</a>
+</p>
+
+## Star history
+
+<p align="center">
+  <a href="https://www.star-history.com/?repos=kinoward%2Fworld-model-imagegen-research&amp;type=date">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=kinoward/world-model-imagegen-research&amp;type=date&amp;theme=dark">
+      <img src="https://api.star-history.com/chart?repos=kinoward/world-model-imagegen-research&amp;type=date" width="680" alt="GitHub star count for world-model-imagegen-research by date">
+    </picture>
+  </a>
+</p>
+
+Star History updates this chart automatically. [Explore the interactive chart](https://www.star-history.com/?repos=kinoward%2Fworld-model-imagegen-research&type=date)
 
 ## License
 
