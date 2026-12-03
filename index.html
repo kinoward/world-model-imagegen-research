@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>world-model-imagegen-research</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1b1c1b;--mute:#6b6f6c;--line:#e2e0da;--accent:#c2410c}
+@media (prefers-color-scheme: dark){:root{--bg:#121313;--card:#1b1d1c;--ink:#eef0ee;--mute:#9aa29e;--line:#2a2e2c;--accent:#f97316}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"PingFang SC","Noto Sans SC",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:48px 16px 64px}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 32px}
+a{color:inherit}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:14px;text-decoration:none}
+.card:hover{border-color:var(--accent)}
+.card b{font-size:17px}
+.card span{color:var(--mute);font-size:14px}
+.card p{margin:6px 0 0;font-size:15px}
+.alt{font-size:14px;color:var(--mute);margin:-6px 0 18px 4px}
+footer{margin-top:32px;font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<h1>world-model-imagegen-research</h1>
+<p class="sub">Live previews of the research pages · 调研页面在线预览</p>
+
+<a class="card" href="app/demo.html">
+<b>3D scene viewer</b> <span>3D 验证页</span>
+<p>The reference image rebuilt by a world model: orbit 360°, drag and rotate the bottle, compare virtual views with the final images. First load is about 10 MB.</p>
+</a>
+
+<a class="card" href="archive/l1-layers/index.en.html">
+<b>L1 · Depth layers</b> <span>L1 深度分层</span>
+<p>Early route: the image split into layers by depth, turned side by side with the original.</p>
+</a>
+<p class="alt"><a href="archive/l1-layers/index.html">中文版</a></p>
+
+<a class="card" href="archive/l3-code-scene/index.html">
+<b>L3 · Model-written scene</b> <span>L3 看图写代码建场景（中文）</span>
+<p>Early route: a model reads the image and writes the scene, which code builds from simple geometry.</p>
+</a>
+
+<footer>Write-up, lessons and source: <a href="https://github.com/kinoward/world-model-imagegen-research">github.com/kinoward/world-model-imagegen-research</a></footer>
+</main>
+</body>
+</html>
