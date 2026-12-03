@@ -100,14 +100,14 @@ li{margin:.25em 0}
   <div>
     <h2>这个 demo 里每一步是谁做的</h2>
     <div class="scroll"><table class="stack">
-      <thead><tr><th>步骤</th><th>这里怎么做</th><th>正式版</th></tr></thead>
+      <thead><tr><th>步骤</th><th>这里怎么做</th><th>还可以怎么做（未实测）</th></tr></thead>
       <tbody id="steps"></tbody>
     </table></div>
   </div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
-  <h2>看到的问题和对方案的影响</h2>
+  <h2>看到的问题</h2>
   <ul id="issues"></ul>
 </div></section>
 
@@ -126,27 +126,27 @@ const RESULTS = [
 ];
 const STEPS = [
   ['去文字', '<span class="pill p">程序</span> 顶帽变换找浅色笔画，在 1/4 分辨率 inpaint', '同左；字压在清晰纹理上时交给 AI'],
-  ['文字层', '<span class="pill p">程序</span> 原图像素 × 文字遮罩，叠在最上面，不跟着转', '程序排版重新生成'],
+  ['文字层', '<span class="pill p">程序</span> 原图像素 × 文字遮罩，叠在最上面，不跟着转', '同左'],
   ['深度', '<span class="pill m">本地模型</span> Depth Anything V2 Small（ONNX，CPU 约 1 秒）', '同一模型，浏览器 WebGPU 跑'],
-  ['瓶子抠图', '<span class="pill p">程序</span> GrabCut + 瓶身椭圆拟合', 'BiRefNet；商品用用户上传的实拍'],
-  ['拆花瓣层', '<span class="pill p">程序</span> 按深度阈值切', 'Seedream 5.5 拆图层'],
-  ['补瓶子后面', '<span class="pill p">程序</span> 1/8 分辨率 inpaint + 加颗粒', 'Qwen Image Edit Plus（程序补得太糊）'],
+  ['瓶子抠图', '<span class="pill p">程序</span> GrabCut + 瓶身椭圆拟合', '通用抠图模型（如 BiRefNet），不限圆形瓶子'],
+  ['拆花瓣层', '<span class="pill p">程序</span> 按深度阈值切', '图片模型拆图层'],
+  ['补瓶子后面', '<span class="pill p">程序</span> 1/8 分辨率 inpaint + 加颗粒', 'AI 补图（程序补得太糊）'],
   ['扩图', '<span class="pill p">程序</span> 每边扩 25%：复制边缘 + 重度模糊', '虚化背景用程序；有细节的用 AI'],
   ['3D 渲染', '<span class="pill p">程序</span> three.js，参考图像素按原相机投影到起伏面上', '同左'],
 ];
 const ISSUES = [
   '<b>程序去字可行。</b>这张图的字压在虚化背景上，补完几乎看不出痕迹。字压在清晰纹理上的图仍要交给 AI。',
   '<b>L0 只适合 ±3° 左右的微调。</b>一张面在瓶子轮廓、瓶盖这类深度突变处是连着的，转 5° 就开始拉丝，10° 不可用。',
-  '<b>L1 左右 ±10° 内可用，15° 是边界。</b>拆层后问题变成两个：瓶子侧面在原图里本来就没有像素，转多了边缘会撕；瓶子后面那块背景是补出来的，转过 10° 就露出来。这块程序补得很糊，正式版要用 AI 补（环节 2 的“去商品”）。',
-  '<b>俯仰比左右转敏感得多。</b>台面从近到远跨度大，深度模型给的台面也不是真平面，俯仰 8° 就弯了。正式版的台面应改用 L2 的平面拟合（RANSAC 找平面），不要直接用深度浮雕。',
+  '<b>L1 左右 ±10° 内可用，15° 是边界。</b>拆层后问题变成两个：瓶子侧面在原图里本来就没有像素，转多了边缘会撕；瓶子后面那块背景是补出来的，转过 10° 就露出来。这块程序补得很糊，要用 AI 补。',
+  '<b>俯仰比左右转敏感得多。</b>台面从近到远跨度大，深度模型给的台面也不是真平面，俯仰 8° 就弯了。台面更适合用平面拟合（RANSAC 找平面），不要直接用深度浮雕。',
   '<b>扩图是必需的。</b>不扩图时转 5° 画面边缘就露黑。本页每边程序扩 25%，到 15° 仍不够；转角越大，扩图要越多。',
-  '<b>瓶子要单独建模。</b>瓶身里透出来的背景烤在了贴图上，转起来不会变；瓶子边缘在 15° 以上撕裂。正式版瓶子走环节 4，用实拍图做旋转体，就不受这里的角度限制。',
+  '<b>瓶子要单独建模。</b>瓶身里透出来的背景烤在了贴图上，转起来不会变；瓶子边缘在 15° 以上撕裂。把瓶子单独做成旋转体、贴上实拍图，就不受这里的角度限制。',
   '<b>一个实现上的坑（已修）：</b>分层不能用深度测试，因为台面的深度比瓶底近，会把瓶底挡掉。层与层之间应该按顺序直接覆盖。',
-  '深度模型给的是相对深度，“深度强度”要人定：越大越立体，拉伸也越重。以上结论都是在默认 1.0× 下看的。正式版可以用商品真实尺寸定标。',
+  '深度模型给的是相对深度，“深度强度”要人定：越大越立体，拉伸也越重。以上结论都是在默认 1.0× 下看的。可以用商品的真实尺寸来定标。',
 ];
 const $ = id => document.getElementById(id);
 $('rows').innerHTML = RESULTS.map(([a, l0, l1]) => `<tr><td class="n" data-l="左右转">${a}</td><td data-l="L0"><span class="${l0[0]}">${l0[1]}</span></td><td data-l="L1"><span class="${l1[0]}">${l1[1]}</span></td></tr>`).join('');
-$('steps').innerHTML = STEPS.map(([a, b, c]) => `<tr><td data-l="步骤"><b>${a}</b></td><td data-l="这里"><span>${b}</span></td><td data-l="正式版">${c}</td></tr>`).join('');
+$('steps').innerHTML = STEPS.map(([a, b, c]) => `<tr><td data-l="步骤"><b>${a}</b></td><td data-l="这里"><span>${b}</span></td><td data-l="还可以">${c}</td></tr>`).join('');
 $('issues').innerHTML = ISSUES.map(t => `<li>${t}</li>`).join('');
 
 const qs = new URLSearchParams(location.search);
