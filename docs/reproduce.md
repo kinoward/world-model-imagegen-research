@@ -57,6 +57,9 @@ cd archive/l1-layers && python3 -m http.server     # 或 archive/l3-code-scene
 ├── README.md                英文说明（默认）
 ├── README.zh-CN.md          中文说明
 ├── index.html               GitHub Pages 入口页（中英文切换）
+├── llms.txt                 给 AI 和搜索工具读的项目摘要与文档索引（llmstxt.org 格式）
+├── sitemap.xml              Pages 页面清单
+├── CITATION.cff             引用信息（GitHub 显示为 Cite this repository）
 ├── start.sh                 一键启动本地网页 demo
 ├── app/                     网页 demo（3D 验证页）
 │   ├── demo.html            Atlas 3D 场景：360° 预览、拆产品、挪动、Codex 对比
