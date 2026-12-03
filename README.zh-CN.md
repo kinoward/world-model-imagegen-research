@@ -168,6 +168,15 @@
 
 图表由 Star History 自动更新。[查看交互图表](https://www.star-history.com/?repos=kinoward%2Fworld-model-imagegen-research&type=date)
 
+## 致谢
+
+这个调研建立在下面这些团队的工作之上：
+
+- **[World Labs](https://www.worldlabs.ai)**：**Atlas** 世界模型和它的开发者 API，把一张参考图补出 19 个新视角，拼成可以 360° 转动的 3D 场景。这一步是整个调研的核心。3D 验证页渲染场景用的 **[Spark](https://github.com/sparkjsdev/spark)**，也是 World Labs 开源的 three.js 高斯泼溅渲染器。
+- **[three.js](https://threejs.org)**（[mrdoob/three.js](https://github.com/mrdoob/three.js)）及其贡献者：从早期的 L1、L3 页面到 3D 验证页，所有可交互页面都基于 three.js。
+
+感谢他们把这些工具开放出来。本项目是独立调研，与 World Labs 和 three.js 项目没有隶属或背书关系。
+
 ## 许可证
 
 [MIT](LICENSE)
