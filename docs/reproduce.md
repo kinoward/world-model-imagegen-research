@@ -60,6 +60,8 @@ cd archive/l1-layers && python3 -m http.server     # 或 archive/l3-code-scene
 ├── llms.txt                 给 AI 和搜索工具读的项目摘要与文档索引（llmstxt.org 格式）
 ├── sitemap.xml              Pages 页面清单
 ├── CITATION.cff             引用信息（GitHub 显示为 Cite this repository）
+├── google6d45aa6be9177845.html     Google Search Console 验证文件，不要删除
+├── a96eb4ed4f19631ef8558cee6d939564.txt  IndexNow 密钥文件（向 Bing 等搜索引擎提交页面用），不要删除
 ├── start.sh                 一键启动本地网页 demo
 ├── app/                     网页 demo（3D 验证页）
 │   ├── demo.html            Atlas 3D 场景：360° 预览、拆产品、挪动、Codex 对比
@@ -86,7 +88,7 @@ cd archive/l1-layers && python3 -m http.server     # 或 archive/l3-code-scene
 │   ├── lessons/             技术经验沉淀（9 篇）
 │   ├── reproduce.md         本文
 │   ├── atlas-api/           Atlas API 文档摘录（调研时下载）
-│   └── images/              README 配图
+│   └── images/              README 配图和社交预览图（social-preview.png）
 └── archive/                 早期验证，不在网页 demo 里
     ├── l1-layers/           L1 深度分层视差（index.html 中文，index.en.html 英文）
     └── l3-code-scene/       L3 模型写场景描述 + 代码建模（同上）
