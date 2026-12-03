@@ -1,0 +1,13 @@
+# 密钥（World Labs Atlas API key），只留在本机
+.wlt_key
+*.key
+.env
+
+# 本地环境与大文件（按需重新下载，见 README）
+.venv/
+venv/
+__pycache__/
+*.onnx
+
+# 系统文件
+.DS_Store
