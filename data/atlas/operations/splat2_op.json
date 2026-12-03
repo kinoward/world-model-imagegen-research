@@ -1,0 +1,24 @@
+{
+ "id": "0d38411e8f04480592d4955159ac0ba4",
+ "ownerId": "acct_5211fe3606004d939063c69adc94daa5",
+ "metadata": {
+  "@type": "type.worldlabs.ai/wlt.marble.v2.posedImages2Splats.metadata",
+  "state": "SUCCEEDED",
+  "status": "SUCCEEDED",
+  "surface": "DEVELOPER_API",
+  "task": "posedImages2Splats",
+  "taskVersion": "v1"
+ },
+ "done": true,
+ "error": null,
+ "expiresAtSecs": null,
+ "createdAtSecs": 1796232712,
+ "response": {
+  "draftSplat": {
+   "assetId": "asset_7ca1d17040be8f348bb49c2c3c33449b",
+   "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_7ca1d17040be8f348bb49c2c3c33449b"
+  },
+  "refinedSplats": {}
+ },
+ "name": "accounts/acct_5211fe3606004d939063c69adc94daa5/projects/proj_cbfbfae3ac2b42c883767e6501302771/operations/0d38411e8f04480592d4955159ac0ba4"
+}

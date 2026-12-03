@@ -1,0 +1,228 @@
+{
+ "id": "66e7f2d7dbed4f3d9d81537db0db66bd",
+ "ownerId": "acct_5211fe3606004d939063c69adc94daa5",
+ "metadata": {
+  "@type": "type.worldlabs.ai/wlt.marble.v2.atlasGenerate.metadata",
+  "state": "SUCCEEDED",
+  "status": "SUCCEEDED",
+  "surface": "DEVELOPER_API",
+  "task": "atlasGenerate",
+  "taskVersion": "v1"
+ },
+ "done": true,
+ "error": null,
+ "expiresAtSecs": null,
+ "createdAtSecs": 1796232667,
+ "response": {
+  "frames": [
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       -0.3135,
+       0.01316,
+       -0.88062
+      ],
+      "quaternion": [
+       -0.048266,
+       -0.882152,
+       -0.092718,
+       0.459219
+      ]
+     },
+     "intrinsics": {
+      "cx": 360.0,
+      "cy": 640.0,
+      "fx": 800.0,
+      "fy": 800.0,
+      "height": 1280,
+      "width": 720
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_46363362319eea82eb49e008083a0d32",
+      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_46363362319eea82eb49e008083a0d32"
+     },
+     "depthAsset": {
+      "assetId": "asset_c3f6efa92aba9ffda197c37f6df20c7d",
+      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_c3f6efa92aba9ffda197c37f6df20c7d"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_e121964c91a7204d181eab77ff8e2141",
+     "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_e121964c91a7204d181eab77ff8e2141"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       0.3275,
+       0.01316,
+       -0.88062
+      ],
+      "quaternion": [
+       -0.048266,
+       0.882152,
+       0.092718,
+       0.459219
+      ]
+     },
+     "intrinsics": {
+      "cx": 360.0,
+      "cy": 640.0,
+      "fx": 800.0,
+      "fy": 800.0,
+      "height": 1280,
+      "width": 720
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_09753511ba5b97110c773a46e4bc44fc",
+      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_09753511ba5b97110c773a46e4bc44fc"
+     },
+     "depthAsset": {
+      "assetId": "asset_7610ead3d0909db91efbe5fdda7f1fa7",
+      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_7610ead3d0909db91efbe5fdda7f1fa7"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_669bb2f2cee122b9883b0b72d5852b66",
+     "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_669bb2f2cee122b9883b0b72d5852b66"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       -0.10875,
+       -0.01178,
+       -0.90442
+      ],
+      "quaternion": [
+       -0.022624,
+       -0.970948,
+       -0.102051,
+       0.215254
+      ]
+     },
+     "intrinsics": {
+      "cx": 360.0,
+      "cy": 640.0,
+      "fx": 560.0,
+      "fy": 560.0,
+      "height": 1280,
+      "width": 720
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_17eb80391a2e91989523d27180f3890c",
+      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_17eb80391a2e91989523d27180f3890c"
+     },
+     "depthAsset": {
+      "assetId": "asset_6956e951f2165d8a3f05facb47f5533d",
+      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_6956e951f2165d8a3f05facb47f5533d"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_6b04332bd5597b5a789e6bc9ce9152a2",
+     "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_6b04332bd5597b5a789e6bc9ce9152a2"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       0.12275,
+       -0.01178,
+       -0.90442
+      ],
+      "quaternion": [
+       -0.022624,
+       0.970948,
+       0.102051,
+       0.215254
+      ]
+     },
+     "intrinsics": {
+      "cx": 360.0,
+      "cy": 640.0,
+      "fx": 560.0,
+      "fy": 560.0,
+      "height": 1280,
+      "width": 720
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_851dc1de737e2e70240e5479c67f1bba",
+      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_851dc1de737e2e70240e5479c67f1bba"
+     },
+     "depthAsset": {
+      "assetId": "asset_fc97c2997f39b5e1716da7b865c1a12c",
+      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_fc97c2997f39b5e1716da7b865c1a12c"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_528d8a62bc0a48b1d2eddaf59e29c92c",
+     "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_528d8a62bc0a48b1d2eddaf59e29c92c"
+    },
+    "maskAsset": null
+   },
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       0.007,
+       -0.01386,
+       -0.9203
+      ],
+      "quaternion": [
+       -0.0,
+       0.994522,
+       0.104528,
+       0.0
+      ]
+     },
+     "intrinsics": {
+      "cx": 360.0,
+      "cy": 640.0,
+      "fx": 540.0,
+      "fy": 540.0,
+      "height": 1280,
+      "width": 720
+     }
+    },
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_69f748ad3c424f12af8ea196254771f1",
+      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_69f748ad3c424f12af8ea196254771f1"
+     },
+     "depthAsset": {
+      "assetId": "asset_d4f11129e1696ec2e105d1a8bc30bce5",
+      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_d4f11129e1696ec2e105d1a8bc30bce5"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_6136706c49f89f6610dd5432973ec3b1",
+     "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_6136706c49f89f6610dd5432973ec3b1"
+    },
+    "maskAsset": null
+   }
+  ],
+  "promptUsed": "Luxury perfume product shot. A round, flat disc-shaped glass perfume bottle (about 9.5 cm wide, 5.5 cm thick) with a silver cylindrical cap, pale orange liquid with gold glitter, printed text \"EAU DES MERVEILLES\" and \"HERMÈS PARIS\". The bottle rests on its rounded edge on a cream-white tabletop and is tilted about 17 degrees to the left — keep this tilt in every view. Behind it is a plain beige wall, far away and heavily out of focus. Five loose white lily petals (single petals, no stems, no flowers) float around the bottle: two in front of it close to the camera and strongly blurred, three behind it. Warm soft light, streaky light and shadow on the tabletop, shallow depth of field.",
+  "requestId": "d0783cf4-45b8-4d10-acbe-ba945ba21552"
+ },
+ "name": "accounts/acct_5211fe3606004d939063c69adc94daa5/projects/proj_cbfbfae3ac2b42c883767e6501302771/operations/66e7f2d7dbed4f3d9d81537db0db66bd"
+}

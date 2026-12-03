@@ -1,0 +1,68 @@
+{
+ "id": "7b7af95ebdb345faa9903f0ff3aff717",
+ "ownerId": "acct_5211fe3606004d939063c69adc94daa5",
+ "metadata": {
+  "@type": "type.worldlabs.ai/wlt.marble.v2.images2PosedRGBD.metadata",
+  "state": "SUCCEEDED",
+  "status": "SUCCEEDED",
+  "surface": "DEVELOPER_API",
+  "task": "images2PosedRGBD",
+  "taskVersion": "v1"
+ },
+ "done": true,
+ "error": null,
+ "expiresAtSecs": null,
+ "createdAtSecs": 1796231235,
+ "response": {
+  "frames": [
+   {
+    "camera": {
+     "extrinsics": {
+      "coordinateSystem": "rub",
+      "position": [
+       0.0,
+       0.2267240583896637,
+       0.0
+      ],
+      "quaternion": [
+       -0.0011724327491673305,
+       -0.00020599854433448378,
+       -0.1730508477212253,
+       0.9849121722615747
+      ]
+     },
+     "intrinsics": {
+      "cx": 360.0,
+      "cy": 640.0,
+      "fx": 1393.564453125,
+      "fy": 1392.6572265625,
+      "height": 1280,
+      "width": 720
+     }
+    },
+    "centroidWorld": [
+     0.007449026219546795,
+     0.0,
+     -0.6325148940086365
+    ],
+    "depth": {
+     "confidenceAsset": {
+      "assetId": "asset_fff0924871fd23cbbd8caf02b6cfd615",
+      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_fff0924871fd23cbbd8caf02b6cfd615"
+     },
+     "depthAsset": {
+      "assetId": "asset_a71d8bf4b51843583c9048975eff752b",
+      "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_a71d8bf4b51843583c9048975eff752b"
+     }
+    },
+    "imageAsset": {
+     "assetId": "asset_b252ea1a9c2cb69a972fb9fd798a2d5c",
+     "url": "https://storage.googleapis.com/wlt-marble-outputs-prod/us1/acct_5211fe3606004d939063c69adc94daa5/proj_cbfbfae3ac2b42c883767e6501302771/asset_b252ea1a9c2cb69a972fb9fd798a2d5c"
+    },
+    "maskAsset": null
+   }
+  ],
+  "poseRefinementAccepted": null
+ },
+ "name": "accounts/acct_5211fe3606004d939063c69adc94daa5/projects/proj_cbfbfae3ac2b42c883767e6501302771/operations/7b7af95ebdb345faa9903f0ff3aff717"
+}
