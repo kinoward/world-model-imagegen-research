@@ -1,6 +1,6 @@
 <div align="center">
 
-# world-model-imagegen-research
+# 世界模型 × 商品图生成调研
 
 [English](README.md) · **简体中文**
 
